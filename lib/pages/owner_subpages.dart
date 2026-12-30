@@ -373,7 +373,7 @@ class _OwnerCounterQrPageState extends State<OwnerCounterQrPage> {
   }
 }
 
-/// 32 / Tambah & Ubah Gear Inventaris (1:1 Figcraft Minimalism)
+/// 32 / Tambah & Ubah Perlengkapan (layout referensi kanan)
 class OwnerAddEquipmentPage extends StatefulWidget {
   const OwnerAddEquipmentPage({super.key, this.existing});
 
@@ -387,29 +387,49 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameCtrl;
   late final TextEditingController _categoryCtrl;
-  late final TextEditingController _ratesCtrl;
+  late final TextEditingController _conditionCtrl;
+  late final TextEditingController _priceCtrl;
   late final TextEditingController _depositCtrl;
-  late final TextEditingController _serialCtrl;
-  bool _photoSelected = false;
+  late final TextEditingController _stockNotesCtrl;
+  int _photoCount = 1;
+
+  String _formatNumber(int amount) {
+    final s = amount.abs().toString();
+    final buf = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      final revIndex = s.length - i;
+      if (i > 0 && revIndex % 3 == 0) buf.write('.');
+      buf.write(s[i]);
+    }
+    return buf.toString();
+  }
 
   @override
   void initState() {
     super.initState();
     final e = widget.existing;
-    _nameCtrl = TextEditingController(text: e?.name ?? 'Sony Alpha 7R V');
+    _nameCtrl = TextEditingController(
+      text: e?.name ?? 'Sony Alpha 7R V (ILCE-7RM5)',
+    );
     _categoryCtrl = TextEditingController(
-      text: e?.mountAndCategory ?? 'Sony E-Mount · Mirrorless',
-    );
-    final r12 = VistaAppState.formatRupiah(e?.rate12h ?? 275000);
-    final r24 = VistaAppState.formatRupiah(e?.rate24h ?? 450000);
-    _ratesCtrl = TextEditingController(text: '$r12  /  $r24');
-    _depositCtrl = TextEditingController(
-      text: VistaAppState.formatRupiah(e?.deposit ?? 2000000),
-    );
-    _serialCtrl = TextEditingController(
       text: e != null
-          ? '${e.serialPrefix}-0043 (Buffer 2 jam)'
-          : 'SNY-A7RV-0043 (Buffer 2 jam)',
+          ? (e.mountAndCategory.contains('Lensa')
+              ? 'Lensa'
+              : (e.mountAndCategory.contains('Lighting')
+                  ? 'Lighting'
+                  : 'Kamera'))
+          : 'Kamera',
+    );
+    _conditionCtrl = TextEditingController(text: 'Seperti Baru');
+    _priceCtrl = TextEditingController(
+      text: _formatNumber(e?.rate24h ?? 450000),
+    );
+    _depositCtrl = TextEditingController(
+      text: _formatNumber(e?.deposit ?? 2000000),
+    );
+    _stockNotesCtrl = TextEditingController(
+      text:
+          '${e?.totalUnits ?? 3} unit · Termasuk 2x baterai NP-FZ100, charger ganda, CFexpress 128GB, hard case',
     );
   }
 
@@ -417,9 +437,10 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
   void dispose() {
     _nameCtrl.dispose();
     _categoryCtrl.dispose();
-    _ratesCtrl.dispose();
+    _conditionCtrl.dispose();
+    _priceCtrl.dispose();
     _depositCtrl.dispose();
-    _serialCtrl.dispose();
+    _stockNotesCtrl.dispose();
     super.dispose();
   }
 
@@ -428,34 +449,40 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
     return int.tryParse(digits) ?? fallback;
   }
 
+  int _parseStockCount(String text, int fallback) {
+    final match = RegExp(r'\d+').firstMatch(text);
+    final parsed = match != null ? int.tryParse(match.group(0)!) : null;
+    return (parsed != null && parsed > 0) ? parsed : fallback;
+  }
+
   void _save() {
     if (!_formKey.currentState!.validate()) return;
-    final parts = _ratesCtrl.text.split('/');
-    final rate12 = _parseAmount(parts.first, 275000);
-    final rate24 = parts.length > 1 ? _parseAmount(parts[1], 450000) : 450000;
+    final rate24 = _parseAmount(_priceCtrl.text, 450000);
+    final rate12 = (rate24 * 0.61).round();
     final deposit = _parseAmount(_depositCtrl.text, 2000000);
-    final rawSerial = _serialCtrl.text.trim().split(' ').first;
-    final prefix = rawSerial.contains('-00')
-        ? rawSerial.substring(0, rawSerial.lastIndexOf('-'))
-        : rawSerial;
+    final total = _parseStockCount(_stockNotesCtrl.text, 3);
+    final cat = _categoryCtrl.text.trim();
+    final cond = _conditionCtrl.text.trim();
 
     final unit = StudioEquipmentUnit(
       id: widget.existing?.id ??
           'eq-${DateTime.now().millisecondsSinceEpoch}',
       name: _nameCtrl.text.trim(),
-      serialPrefix: prefix.isEmpty ? 'SNY-GEAR' : prefix.toUpperCase(),
-      mountAndCategory: _categoryCtrl.text.trim(),
+      serialPrefix: widget.existing?.serialPrefix ?? 'SNY-A7RV',
+      mountAndCategory: '$cat · $cond',
       rate12h: rate12,
       rate24h: rate24,
       deposit: deposit,
-      availableUnits: widget.existing?.availableUnits ?? 2,
-      totalUnits: widget.existing?.totalUnits ?? 2,
+      availableUnits: widget.existing != null
+          ? widget.existing!.availableUnits.clamp(0, total)
+          : total,
+      totalUnits: total,
       artwork: widget.existing?.artwork ?? GearArtworkType.mirrorlessCamera,
     );
     VistaAppState.instance.addStudioEquipment(unit);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${unit.name} diterbitkan ke katalog studio.'),
+        content: Text('${unit.name} diterbitkan ke toko.'),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -464,6 +491,8 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
 
   @override
   Widget build(BuildContext context) {
+    final studioName = VistaAppState.instance.studioName;
+
     return Scaffold(
       backgroundColor: VistaColors.surface,
       body: SafeArea(
@@ -472,107 +501,245 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
             constraints: const BoxConstraints(maxWidth: 520),
             child: Column(
               children: [
-                const VistaTopBar(title: 'Tambah Gear'),
+                // Header: Back rounded box + left-aligned bold title
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 8, 24, 8),
+                  child: Row(
+                    children: [
+                      Semantics(
+                        button: true,
+                        label: 'Kembali',
+                        child: InkWell(
+                          key: const Key('vista_back_button'),
+                          borderRadius: BorderRadius.circular(10),
+                          onTap: () => Navigator.of(context).maybePop(),
+                          child: SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: Center(
+                              child: Container(
+                                width: 38,
+                                height: 38,
+                                decoration: BoxDecoration(
+                                  color: VistaColors.surface,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: VistaColors.borderHairline,
+                                    width: 1.1,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.chevron_left_rounded,
+                                  size: 22,
+                                  color: VistaColors.inkPrimary,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          child: const Text(
+                            'Tambah / Ubah Perlengkapan',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.25,
+                              color: VistaColors.inkPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                    padding: const EdgeInsets.fromLTRB(24, 6, 24, 28),
                     child: Form(
                       key: _formKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Semantics(
-                            header: true,
-                            child: const Text(
-                              'Detail Peralatan.',
-                              style: VistaTextStyles.displayTitle,
+                          // Teal Studio Link Info Banner
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: VistaColors.accentTealTint,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: const Color(0x330B7A75),
+                                width: 1,
+                              ),
+                            ),
+                            child: Text(
+                              'Otomatis terhubung ke ID Toko #ST-018 ($studioName). Langsung tampil di Profil Toko Publikmu.',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: VistaColors.accentTealDeep,
+                                height: 1.4,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 16),
-                          // Photo Upload Stage matching Figcraft 32
-                          Semantics(
-                            button: true,
-                            label: 'Unggah Foto Produk Studio Stage',
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(12),
-                              onTap: () => setState(
-                                () => _photoSelected = !_photoSelected,
-                              ),
-                              child: Container(
-                                width: double.infinity,
-                                height: 96,
+                          // Photo Thumbnail + Add Photo Box Row
+                          Row(
+                            children: [
+                              Container(
+                                width: 88,
+                                height: 88,
                                 decoration: BoxDecoration(
-                                  color: VistaColors.subtle,
-                                  borderRadius: BorderRadius.circular(12),
+                                  color: VistaColors.surface,
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: VistaColors.borderHairline,
+                                    width: 1.1,
+                                  ),
                                 ),
-                                alignment: Alignment.center,
-                                child: _photoSelected
-                                    ? Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          GearArtwork(
-                                            type: widget.existing?.artwork ??
-                                                GearArtworkType
-                                                    .mirrorlessCamera,
-                                            size: 62,
+                                child: Center(
+                                  child: GearArtwork(
+                                    type: widget.existing?.artwork ??
+                                        GearArtworkType.mirrorlessCamera,
+                                    size: 72,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Semantics(
+                                  button: true,
+                                  label: 'Tambah Foto Perlengkapan',
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(14),
+                                    onTap: () {
+                                      setState(() => _photoCount += 1);
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            'Foto produk ditambahkan ($_photoCount foto).',
                                           ),
-                                          const SizedBox(width: 12),
-                                          const Text(
-                                            'Foto Studio Stage Siap ✓',
-                                            style: TextStyle(
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w700,
-                                              color: VistaColors.accentTeal,
-                                            ),
-                                          ),
-                                        ],
-                                      )
-                                    : const Text(
-                                        '+ Unggah Foto Produk (Studio Stage)',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w700,
-                                          color: VistaColors.accentTeal,
+                                          behavior: SnackBarBehavior.floating,
+                                          duration: const Duration(seconds: 1),
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      height: 88,
+                                      decoration: BoxDecoration(
+                                        color: VistaColors.cardFill,
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: VistaColors.borderHairline,
+                                          width: 1.1,
                                         ),
                                       ),
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        _photoCount > 1
+                                            ? '+ Tambah Foto ($_photoCount)'
+                                            : '+ Tambah Foto',
+                                        style: const TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: VistaColors.inkSecondary,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
                           const SizedBox(height: 18),
                           _LabeledField(
-                            label: 'Nama Produk',
+                            label: 'Nama & Model Perlengkapan',
                             controller: _nameCtrl,
-                            hint: 'Sony Alpha 7R V',
+                            hint: 'Sony Alpha 7R V (ILCE-7RM5)',
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _LabeledField(
+                                  label: 'Kategori',
+                                  controller: _categoryCtrl,
+                                  hint: 'Kamera',
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _LabeledField(
+                                  label: 'Kondisi',
+                                  controller: _conditionCtrl,
+                                  hint: 'Seperti Baru',
+                                ),
+                              ),
+                            ],
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _LabeledField(
+                                  label: 'Harga / Hari (Rp)',
+                                  controller: _priceCtrl,
+                                  hint: '450.000',
+                                  keyboardType: TextInputType.number,
+                                  boldValue: true,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _LabeledField(
+                                  label: 'Deposit Keamanan (Rp)',
+                                  controller: _depositCtrl,
+                                  hint: '2.000.000',
+                                  keyboardType: TextInputType.number,
+                                  boldValue: true,
+                                ),
+                              ),
+                            ],
                           ),
                           _LabeledField(
-                            label: 'Mount & Kategori',
-                            controller: _categoryCtrl,
-                            hint: 'Sony E-Mount · Mirrorless',
+                            label: 'Jumlah Stok & Kelengkapan Termasuk',
+                            controller: _stockNotesCtrl,
+                            hint:
+                                '3 unit · Termasuk 2x baterai, charger, tas',
+                            maxLines: 3,
+                            mutedValue: true,
                           ),
-                          _LabeledField(
-                            label: 'Tarif 12 Jam / 24 Jam',
-                            controller: _ratesCtrl,
-                            hint: 'Rp 275.000  /  Rp 450.000',
-                          ),
-                          _LabeledField(
-                            label: 'Deposit Keamanan',
-                            controller: _depositCtrl,
-                            hint: 'Rp 2.000.000',
-                          ),
-                          _LabeledField(
-                            label: 'Serial QR Unit',
-                            controller: _serialCtrl,
-                            hint: 'SNY-A7RV-0043 (Buffer 2 jam)',
-                          ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 8),
                           VistaPressable(
                             child: SizedBox(
                               width: double.infinity,
                               child: ElevatedButton(
                                 key: const Key('owner_save_gear_button'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: VistaColors.dark,
+                                  foregroundColor: VistaColors.inkOnDark,
+                                  minimumSize: const Size(double.infinity, 50),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  textStyle: const TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.1,
+                                  ),
+                                ),
                                 onPressed: _save,
-                                child: const Text('TERBITKAN KE KATALOG'),
+                                child: const Text('Terbitkan Produk ke Toko'),
                               ),
                             ),
                           ),
@@ -595,29 +762,76 @@ class _LabeledField extends StatelessWidget {
     required this.label,
     required this.controller,
     required this.hint,
+    this.keyboardType,
+    this.maxLines = 1,
+    this.boldValue = false,
+    this.mutedValue = false,
   });
 
   final String label;
   final TextEditingController controller;
   final String hint;
+  final TextInputType? keyboardType;
+  final int maxLines;
+  final bool boldValue;
+  final bool mutedValue;
 
   @override
   Widget build(BuildContext context) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(
+        color: VistaColors.borderHairline,
+        width: 1.1,
+      ),
+    );
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: VistaTextStyles.label),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: VistaColors.inkPrimary,
+            ),
+          ),
           const SizedBox(height: 6),
           TextFormField(
             controller: controller,
-            style: const TextStyle(
-              fontSize: 13.5,
-              color: VistaColors.inkSecondary,
+            keyboardType: keyboardType,
+            minLines: maxLines,
+            maxLines: maxLines,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: boldValue ? FontWeight.w700 : FontWeight.w400,
+              color: mutedValue
+                  ? VistaColors.inkSecondary
+                  : VistaColors.inkPrimary,
               fontFeatures: VistaTextStyles.tabular,
+              height: maxLines > 1 ? 1.45 : 1.25,
             ),
-            decoration: InputDecoration(hintText: hint),
+            decoration: InputDecoration(
+              hintText: hint,
+              filled: true,
+              fillColor: VistaColors.surface,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 13,
+              ),
+              border: border,
+              enabledBorder: border,
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(
+                  color: VistaColors.dark,
+                  width: 1.3,
+                ),
+              ),
+            ),
             validator: (v) =>
                 (v?.trim().isEmpty ?? true) ? '$label wajib diisi' : null,
           ),
