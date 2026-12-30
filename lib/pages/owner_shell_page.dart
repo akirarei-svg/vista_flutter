@@ -4,6 +4,7 @@ import '../theme/vista_theme.dart';
 import '../widgets/gear_artwork.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
+import '../widgets/vista_palette_picker.dart';
 import 'login_page.dart';
 import 'owner_subpages.dart';
 
@@ -186,8 +187,9 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Scaffold(
-      backgroundColor: VistaColors.surface,
+      backgroundColor: p.canvas,
       body: SafeArea(
         bottom: false,
         child: FocusTraversalGroup(
@@ -212,6 +214,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
 
   // 30 / Owner Dashboard (Ringkasan)
   Widget _buildDashboardTab() {
+    final p = context.vistaPalette;
     final queue = _state.ownerOrders
         .where((o) =>
             o.status == 'waiting' ||
@@ -259,10 +262,10 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                           ),
                         ),
                         const SizedBox(height: VistaSpace.xs),
-                        const VistaStatusBadge(
+                        VistaStatusBadge(
                           label: 'Studio Terverifikasi',
-                          backgroundColor: VistaColors.accentTeal,
-                          textColor: VistaColors.inkOnDark,
+                          backgroundColor: p.accentTertiary,
+                          textColor: p.inkOnDark,
                         ),
                       ],
                     ),
@@ -287,13 +290,13 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: VistaColors.dark,
+                  color: p.dark,
                   borderRadius: BorderRadius.circular(VistaRadius.lg),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
                   children: [
-                    // Deep-teal editorial accent circle on right half
+                    // Editorial accent circle on right half
                     Positioned(
                       right: -28,
                       top: -24,
@@ -301,8 +304,8 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                         child: Container(
                           width: 164,
                           height: 164,
-                          decoration: const BoxDecoration(
-                            color: VistaColors.accentOnDarkSoft,
+                          decoration: BoxDecoration(
+                            color: p.accentOnDarkSoft,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -372,20 +375,21 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               ),
               const SizedBox(height: VistaSpace.lg),
               // Open 7-day trend bar chart directly on white canvas (matches Figcraft 30)
-              const Row(
+              Row(
                 children: [
                   Expanded(
                     child: Text(
                       'Tren 7 Hari',
-                      style: VistaTextStyles.sectionTitle,
+                      style: VistaTextStyles.sectionTitle
+                          .copyWith(color: p.inkPrimary),
                     ),
                   ),
                   Text(
                     'Puncak Sab 9,4jt',
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: VistaColors.accentTeal,
+                      color: p.accentSecondary,
                       fontFeatures: VistaTextStyles.tabular,
                     ),
                   ),
@@ -407,10 +411,8 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                               height: bar.height * 0.92,
                               decoration: BoxDecoration(
                                 color: bar.peak
-                                    ? VistaColors.accentTeal
-                                    : (bar.active
-                                        ? VistaColors.dark
-                                        : VistaColors.subtle),
+                                    ? p.accentPrimary
+                                    : (bar.active ? p.dark : p.subtle),
                                 borderRadius: BorderRadius.circular(5),
                               ),
                             ),
@@ -936,7 +938,9 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                 onTap: _openTransactions,
               ),
               const Divider(height: 1, color: VistaColors.borderHairline),
-              const SizedBox(height: 22),
+              const SizedBox(height: VistaSpace.lg),
+              const VistaPalettePicker(),
+              const SizedBox(height: VistaSpace.base),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(

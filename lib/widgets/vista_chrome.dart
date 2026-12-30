@@ -18,6 +18,7 @@ class VistaTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: VistaSpace.sm,
@@ -30,10 +31,10 @@ class VistaTopBar extends StatelessWidget {
               key: const Key('vista_back_button'),
               tooltip: 'Kembali',
               onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-              icon: const Icon(
+              icon: Icon(
                 Icons.chevron_left_rounded,
                 size: 24,
-                color: VistaColors.inkPrimary,
+                color: p.inkPrimary,
               ),
             )
           else
@@ -46,10 +47,10 @@ class VistaTopBar extends StatelessWidget {
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: VistaColors.inkSecondary,
+                      color: p.inkSecondary,
                     ),
                   ),
           ),
@@ -80,11 +81,12 @@ class VistaUnderlineTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: VistaColors.borderHairline, width: 1),
+          bottom: BorderSide(color: p.borderHairline, width: 1),
         ),
       ),
       child: SingleChildScrollView(
@@ -113,7 +115,7 @@ class VistaUnderlineTabBar extends StatelessWidget {
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
-                        color: active ? VistaColors.dark : Colors.transparent,
+                        color: active ? p.dark : Colors.transparent,
                         width: 2,
                       ),
                     ),
@@ -123,9 +125,7 @@ class VistaUnderlineTabBar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                      color: active
-                          ? VistaColors.inkPrimary
-                          : VistaColors.inkSecondary,
+                      color: active ? p.inkPrimary : p.inkSecondary,
                     ),
                   ),
                 ),
@@ -201,11 +201,12 @@ class VistaBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Container(
-      decoration: const BoxDecoration(
-        color: VistaColors.surface,
+      decoration: BoxDecoration(
+        color: p.surface,
         border: Border(
-          top: BorderSide(color: VistaColors.borderHairline, width: 1),
+          top: BorderSide(color: p.borderHairline, width: 1),
         ),
       ),
       child: SafeArea(
@@ -243,7 +244,7 @@ class VistaBottomNavBar extends StatelessWidget {
                             ),
                             decoration: BoxDecoration(
                               color: active
-                                  ? VistaColors.accentTealTint
+                                  ? p.accentPrimaryTint
                                   : Colors.transparent,
                               borderRadius:
                                   BorderRadius.circular(VistaRadius.pill),
@@ -253,8 +254,8 @@ class VistaBottomNavBar extends StatelessWidget {
                                 active ? item.activeIcon : item.icon,
                                 size: 20,
                                 color: active
-                                    ? VistaColors.accentTeal
-                                    : VistaColors.inkSecondary,
+                                    ? p.accentPrimary
+                                    : p.inkSecondary,
                               ),
                             ),
                           ),
@@ -267,9 +268,7 @@ class VistaBottomNavBar extends StatelessWidget {
                               fontSize: 11,
                               fontWeight:
                                   active ? FontWeight.w700 : FontWeight.w500,
-                              color: active
-                                  ? VistaColors.inkPrimary
-                                  : VistaColors.inkSecondary,
+                              color: active ? p.inkPrimary : p.inkSecondary,
                             ),
                           ),
                         ],
@@ -339,23 +338,24 @@ class VistaStatusBadge extends StatelessWidget {
   const VistaStatusBadge({
     super.key,
     required this.label,
-    this.backgroundColor = VistaColors.accentTealTint,
-    this.textColor = VistaColors.accentTealDeep,
+    this.backgroundColor,
+    this.textColor,
   });
 
   final String label;
-  final Color backgroundColor;
-  final Color textColor;
+  final Color? backgroundColor;
+  final Color? textColor;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: VistaSpace.sm,
         vertical: VistaSpace.xs,
       ),
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: backgroundColor ?? p.accentPrimaryTint,
         borderRadius: BorderRadius.circular(VistaRadius.sm - 2),
       ),
       child: Text(
@@ -365,7 +365,7 @@ class VistaStatusBadge extends StatelessWidget {
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w700,
-          color: textColor,
+          color: textColor ?? p.accentPrimaryDeep,
           height: 1.15,
         ),
       ),

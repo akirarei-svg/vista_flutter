@@ -234,8 +234,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Scaffold(
-      backgroundColor: VistaColors.surface,
+      backgroundColor: p.canvas,
       body: SafeArea(
         bottom: false,
         child: FocusTraversalGroup(
@@ -379,8 +380,9 @@ class _HomePageState extends State<HomePage> {
                                       child: Container(
                                         width: 7,
                                         height: 7,
-                                        decoration: const BoxDecoration(
-                                          color: VistaColors.accentTeal,
+                                        decoration: BoxDecoration(
+                                          color: context
+                                              .vistaPalette.accentPrimary,
                                           shape: BoxShape.circle,
                                         ),
                                       ),
@@ -732,13 +734,13 @@ class _MinimalGearTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Soft off-white image box + top-left Tersedia badge
+            // Soft subtle stage pedestal + top-left Tersedia badge
             Container(
               width: double.infinity,
               height: 136,
               decoration: BoxDecoration(
-                color: VistaColors.cardFill,
-                borderRadius: BorderRadius.circular(14),
+                color: context.vistaPalette.subtle,
+                borderRadius: BorderRadius.circular(VistaRadius.md),
               ),
               child: Stack(
                 children: [
@@ -783,7 +785,9 @@ class _MinimalGearTile extends StatelessWidget {
                         item.priceShort,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: VistaTextStyles.price.copyWith(fontSize: 14.5),
+                        style: VistaTextStyles.price.copyWith(
+                          color: context.vistaPalette.accentPrimary,
+                        ),
                       ),
                       const Text(
                         '/ 24 jam',
@@ -871,10 +875,10 @@ class _MinimalVerifiedStoreRow extends StatelessWidget {
                 style: VistaTextStyles.caption,
               ),
               const SizedBox(height: 6),
-              const VistaStatusBadge(
+              VistaStatusBadge(
                 label: 'Studio Terverifikasi',
-                backgroundColor: VistaColors.accentTeal,
-                textColor: VistaColors.inkOnDark,
+                backgroundColor: context.vistaPalette.accentTertiary,
+                textColor: context.vistaPalette.inkOnDark,
               ),
             ],
           ),

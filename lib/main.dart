@@ -24,48 +24,53 @@ class VistaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'VISTA',
-      debugShowCheckedModeBanner: false,
-      theme: VistaTheme.light(),
-      initialRoute: initialRoute,
-      onGenerateRoute: (settings) {
-        return switch (settings.name) {
-          SplashPage.routeName => VistaPageRoute<void>(
-              settings: settings,
-              fadeOnly: true,
-              builder: (_) => const SplashPage(),
-            ),
-          OnboardingPage.routeName => VistaPageRoute<void>(
-              settings: settings,
-              fadeOnly: true,
-              builder: (_) => const OnboardingPage(),
-            ),
-          RegisterPage.routeName => VistaPageRoute<void>(
-              settings: settings,
-              builder: (_) => const RegisterPage(),
-            ),
-          VerificationPage.routeName => VistaPageRoute<void>(
-              settings: settings,
-              builder: (_) => const VerificationPage(),
-            ),
-          HomePage.routeName => VistaPageRoute<void>(
-              settings: settings,
-              builder: (_) => const HomePage(),
-            ),
-          OwnerShellPage.routeName => VistaPageRoute<void>(
-              settings: settings,
-              builder: (_) => const OwnerShellPage(),
-            ),
-          SearchPage.routeName => VistaPageRoute<void>(
-              settings: settings,
-              builder: (_) => const SearchPage(),
-            ),
-          _ => VistaPageRoute<void>(
-              settings: settings,
-              builder: (_) => const LoginPage(),
-            ),
-        };
+    return ValueListenableBuilder<VistaPalette>(
+      valueListenable: VistaPaletteController.instance,
+      builder: (context, palette, _) {
+        return MaterialApp(
+          title: 'VISTA',
+          debugShowCheckedModeBanner: false,
+          theme: VistaTheme.fromPalette(palette),
+          initialRoute: initialRoute,
+          onGenerateRoute: (settings) {
+            return switch (settings.name) {
+              SplashPage.routeName => VistaPageRoute<void>(
+                  settings: settings,
+                  fadeOnly: true,
+                  builder: (_) => const SplashPage(),
+                ),
+              OnboardingPage.routeName => VistaPageRoute<void>(
+                  settings: settings,
+                  fadeOnly: true,
+                  builder: (_) => const OnboardingPage(),
+                ),
+              RegisterPage.routeName => VistaPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const RegisterPage(),
+                ),
+              VerificationPage.routeName => VistaPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const VerificationPage(),
+                ),
+              HomePage.routeName => VistaPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const HomePage(),
+                ),
+              OwnerShellPage.routeName => VistaPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const OwnerShellPage(),
+                ),
+              SearchPage.routeName => VistaPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const SearchPage(),
+                ),
+              _ => VistaPageRoute<void>(
+                  settings: settings,
+                  builder: (_) => const LoginPage(),
+                ),
+            };
+          },
+        );
       },
     );
   }

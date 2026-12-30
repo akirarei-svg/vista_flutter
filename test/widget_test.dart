@@ -14,6 +14,7 @@ import 'package:vista_flutter/pages/register_page.dart';
 import 'package:vista_flutter/pages/search_page.dart';
 import 'package:vista_flutter/pages/splash_page.dart';
 import 'package:vista_flutter/pages/verification_page.dart';
+import 'package:vista_flutter/theme/vista_theme.dart';
 
 void main() {
   group('Splash & Onboarding (Sheet 1)', () {
@@ -381,6 +382,42 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       }
+    });
+
+    testWidgets(
+        'All 4 color palettes switch live and satisfy WCAG contrast & tap targets',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      addTearDown(
+        () => VistaPaletteController.instance.select(expandedOpticalPalette),
+      );
+
+      await tester.pumpWidget(
+        VistaApp(key: UniqueKey(), initialRoute: HomePage.routeName),
+      );
+      await tester.pumpAndSettle();
+
+      for (final palette in VistaPaletteController.all) {
+        VistaPaletteController.instance.select(palette);
+        await tester.pumpAndSettle();
+        expect(VistaPaletteController.instance.value.id, palette.id);
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      }
+
+      // Verify live switching via AccountSettingsPage palette picker UI
+      await tester.tap(find.byKey(const Key('nav_tab_profil')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('profile_menu_Pengaturan Akun')));
+      await tester.pumpAndSettle();
+      expect(find.text('Tema Palet Warna'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('palette_option_leica_darkroom')));
+      await tester.pumpAndSettle();
+      expect(VistaPaletteController.instance.value.id, 'leica_darkroom');
+
+      handle.dispose();
     });
   });
 }

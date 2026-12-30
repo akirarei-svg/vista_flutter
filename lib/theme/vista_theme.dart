@@ -1,4 +1,12 @@
 import 'package:flutter/material.dart';
+import 'palettes/expanded_optical_palette.dart';
+import 'palettes/vista_palette.dart';
+
+export 'palettes/expanded_optical_palette.dart';
+export 'palettes/fujifilm_chrome_palette.dart';
+export 'palettes/kodak_portra_palette.dart';
+export 'palettes/leica_darkroom_palette.dart';
+export 'palettes/vista_palette.dart';
 
 /// Strict 8-point spatial grid tokens (4pt micro sub-step where needed).
 abstract final class VistaSpace {
@@ -204,33 +212,38 @@ abstract final class VistaTheme {
     );
   }
 
-  static ThemeData light() {
-    const colorScheme = ColorScheme(
+  static ThemeData light() => fromPalette(expandedOpticalPalette);
+
+  static ThemeData fromPalette(VistaPalette p) {
+    final colorScheme = ColorScheme(
       brightness: Brightness.light,
-      primary: VistaColors.dark,
-      onPrimary: VistaColors.inkOnDark,
-      secondary: VistaColors.accentTeal,
-      onSecondary: VistaColors.inkOnDark,
-      error: VistaColors.dangerInk,
-      onError: VistaColors.inkOnDark,
-      surface: VistaColors.surface,
-      onSurface: VistaColors.inkPrimary,
-      surfaceContainerHighest: VistaColors.subtle,
-      onSurfaceVariant: VistaColors.inkSecondary,
-      outline: VistaColors.borderHairline,
+      primary: p.dark,
+      onPrimary: p.inkOnDark,
+      secondary: p.accentPrimary,
+      onSecondary: p.inkOnDark,
+      tertiary: p.accentSecondary,
+      onTertiary: p.inkOnDark,
+      error: p.dangerInk,
+      onError: p.inkOnDark,
+      surface: p.surface,
+      onSurface: p.inkPrimary,
+      surfaceContainerHighest: p.subtle,
+      onSurfaceVariant: p.inkSecondary,
+      outline: p.borderHairline,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: VistaColors.canvas,
-      dividerColor: VistaColors.borderHairline,
+      scaffoldBackgroundColor: p.canvas,
+      dividerColor: p.borderHairline,
+      extensions: <ThemeExtension<dynamic>>[p],
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: VistaColors.inputFill,
-        hintStyle: const TextStyle(
+        fillColor: p.subtle,
+        hintStyle: TextStyle(
           fontSize: 14,
-          color: VistaColors.inkMuted,
+          color: p.inkMuted,
           fontWeight: FontWeight.w400,
         ),
         contentPadding: const EdgeInsets.symmetric(
@@ -247,30 +260,30 @@ abstract final class VistaTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(VistaRadius.sm),
-          borderSide: const BorderSide(
-            color: VistaColors.dark,
+          borderSide: BorderSide(
+            color: p.dark,
             width: 1.5,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(VistaRadius.sm),
-          borderSide: const BorderSide(
-            color: VistaColors.dangerInk,
+          borderSide: BorderSide(
+            color: p.dangerInk,
             width: 1.5,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(VistaRadius.sm),
-          borderSide: const BorderSide(
-            color: VistaColors.dangerInk,
+          borderSide: BorderSide(
+            color: p.dangerInk,
             width: 1.5,
           ),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: VistaColors.dark,
-          foregroundColor: VistaColors.inkOnDark,
+          backgroundColor: p.dark,
+          foregroundColor: p.inkOnDark,
           minimumSize: const Size(double.infinity, VistaSpace.xxl),
           tapTargetSize: MaterialTapTargetSize.padded,
           elevation: 0,
@@ -286,11 +299,11 @@ abstract final class VistaTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          backgroundColor: VistaColors.surface,
-          foregroundColor: VistaColors.inkPrimary,
+          backgroundColor: p.surface,
+          foregroundColor: p.inkPrimary,
           minimumSize: const Size(double.infinity, VistaSpace.xxl),
           tapTargetSize: MaterialTapTargetSize.padded,
-          side: const BorderSide(color: VistaColors.borderHairline, width: 1.1),
+          side: BorderSide(color: p.borderHairline, width: 1.1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(VistaRadius.sm),
           ),
@@ -303,13 +316,13 @@ abstract final class VistaTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: VistaColors.accentTeal,
+          foregroundColor: p.accentPrimary,
           minimumSize: const Size(VistaSpace.xxl, VistaSpace.xxl),
           padding: const EdgeInsets.symmetric(
             horizontal: VistaSpace.sm,
             vertical: VistaSpace.sm,
           ),
-          textStyle: VistaTextStyles.link,
+          textStyle: VistaTextStyles.link.copyWith(color: p.accentPrimary),
         ),
       ),
     );

@@ -8,25 +8,26 @@ class VistaLogoMark extends StatelessWidget {
   const VistaLogoMark({
     super.key,
     this.size = 28,
-    this.ringColor = VistaColors.inkPrimary,
-    this.apertureColor = VistaColors.accentTeal,
-    this.seamColor = VistaColors.surface,
+    this.ringColor,
+    this.apertureColor,
+    this.seamColor,
   });
 
   final double size;
-  final Color ringColor;
-  final Color apertureColor;
-  final Color seamColor;
+  final Color? ringColor;
+  final Color? apertureColor;
+  final Color? seamColor;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return ExcludeSemantics(
       child: CustomPaint(
         size: Size.square(size),
         painter: _VistaMinimalLogoPainter(
-          ringColor: ringColor,
-          apertureColor: apertureColor,
-          seamColor: seamColor,
+          ringColor: ringColor ?? p.inkPrimary,
+          apertureColor: apertureColor ?? p.accentPrimary,
+          seamColor: seamColor ?? p.surface,
         ),
       ),
     );

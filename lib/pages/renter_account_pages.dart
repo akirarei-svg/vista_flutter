@@ -3,6 +3,7 @@ import '../data/vista_app_state.dart';
 import '../theme/vista_theme.dart';
 import '../widgets/gear_artwork.dart';
 import '../widgets/vista_chrome.dart';
+import '../widgets/vista_palette_picker.dart';
 
 /// 36 / Verifikasi KYC (1x Semua Toko)
 class KycPage extends StatefulWidget {
@@ -800,8 +801,9 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Scaffold(
-      backgroundColor: VistaColors.surface,
+      backgroundColor: p.canvas,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -811,21 +813,33 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                 const VistaTopBar(title: 'Pengaturan'),
                 Expanded(
                   child: ListView(
-                    padding: const EdgeInsets.fromLTRB(24, 10, 24, 24),
+                    padding: const EdgeInsets.fromLTRB(
+                      VistaSpace.lg,
+                      VistaSpace.sm,
+                      VistaSpace.lg,
+                      VistaSpace.xl,
+                    ),
                     children: [
-                      const Text(
+                      Text(
                         'Preferensi Akun.',
-                        style: VistaTextStyles.displayTitle,
+                        style: VistaTextStyles.displayTitle
+                            .copyWith(color: p.inkPrimary),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: VistaSpace.lg),
+                      const VistaPalettePicker(),
+                      const SizedBox(height: VistaSpace.base),
+                      Divider(height: 1, color: p.borderHairline),
+                      const SizedBox(height: VistaSpace.sm),
                       for (var i = 0; i < _prefs.length; i++) ...[
                         InkWell(
                           onTap: () =>
                               setState(() => _values[i] = !_values[i]),
                           child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 74),
+                            constraints: const BoxConstraints(minHeight: 72),
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: VistaSpace.md,
+                              ),
                               child: Row(
                                 children: [
                                   Expanded(
@@ -835,30 +849,34 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                                       children: [
                                         Text(
                                           _prefs[i].title,
-                                          style: VistaTextStyles.cardTitle,
+                                          style: VistaTextStyles.cardTitle
+                                              .copyWith(color: p.inkPrimary),
                                         ),
-                                        const SizedBox(height: 3),
+                                        const SizedBox(height: VistaSpace.xs),
                                         Text(
                                           _prefs[i].desc,
-                                          style: VistaTextStyles.caption,
+                                          style: VistaTextStyles.caption
+                                              .copyWith(color: p.inkSecondary),
                                         ),
                                       ],
                                     ),
                                   ),
                                   Container(
-                                    width: 26,
-                                    height: 26,
+                                    width: 24,
+                                    height: 24,
                                     decoration: BoxDecoration(
                                       color: _values[i]
-                                          ? VistaColors.accentTeal
-                                          : VistaColors.subtle,
-                                      borderRadius: BorderRadius.circular(7),
+                                          ? p.accentPrimary
+                                          : p.subtle,
+                                      borderRadius: BorderRadius.circular(
+                                        VistaRadius.sm - 2,
+                                      ),
                                     ),
                                     child: _values[i]
-                                        ? const Icon(
+                                        ? Icon(
                                             Icons.check_rounded,
                                             size: 16,
-                                            color: VistaColors.inkOnDark,
+                                            color: p.inkOnDark,
                                           )
                                         : null,
                                   ),
@@ -867,10 +885,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                             ),
                           ),
                         ),
-                        const Divider(
-                          height: 1,
-                          color: VistaColors.borderHairline,
-                        ),
+                        Divider(height: 1, color: p.borderHairline),
                       ],
                     ],
                   ),

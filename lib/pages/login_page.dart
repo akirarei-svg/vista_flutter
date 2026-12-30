@@ -128,8 +128,9 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.vistaPalette;
     return Scaffold(
-      backgroundColor: VistaColors.surface,
+      backgroundColor: p.canvas,
       body: Stack(
         children: [
           // Top-right editorial geometric accent circles + dot grid
@@ -146,8 +147,8 @@ class _LoginPageState extends State<LoginPage> {
                       Container(
                         width: 210,
                         height: 210,
-                        decoration: const BoxDecoration(
-                          color: VistaColors.cardFill,
+                        decoration: BoxDecoration(
+                          color: p.subtle,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -157,8 +158,8 @@ class _LoginPageState extends State<LoginPage> {
                         child: Container(
                           width: 112,
                           height: 112,
-                          decoration: const BoxDecoration(
-                            color: VistaColors.dark,
+                          decoration: BoxDecoration(
+                            color: p.dark,
                             shape: BoxShape.circle,
                           ),
                         ),
