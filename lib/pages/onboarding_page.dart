@@ -175,20 +175,13 @@ class _StepOneSlide extends StatelessWidget {
                   width: 184,
                   height: 184,
                   decoration: BoxDecoration(
-                    color: VistaColors.surface,
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x0A111315),
-                        blurRadius: 24,
-                        offset: Offset(0, 10),
-                      ),
-                    ],
+                    color: VistaColors.subtle,
+                    borderRadius: BorderRadius.circular(VistaRadius.lg),
                   ),
                   child: const Center(
                     child: GearArtwork(
                       type: GearArtworkType.mirrorlessCamera,
-                      size: 146,
+                      size: 144,
                     ),
                   ),
                 ),

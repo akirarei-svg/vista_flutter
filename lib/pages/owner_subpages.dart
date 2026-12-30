@@ -5,7 +5,7 @@ import '../widgets/gear_artwork.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
 
-/// 39 / Counter Staf — Handover & Return QR (1:1 Figcraft Minimalism)
+/// 39 / Counter Staf: Handover & Return QR
 class OwnerCounterQrPage extends StatefulWidget {
   const OwnerCounterQrPage({
     super.key,
@@ -245,18 +245,19 @@ class _OwnerCounterQrPageState extends State<OwnerCounterQrPage> {
                                             '$_unitSerial · ${widget.orderCode}',
                                             style: const TextStyle(
                                               fontSize: 12,
-                                              color: Color(0xFFD0D5DD),
+                                              color: VistaColors.inkOnDarkMuted,
                                               fontFeatures:
                                                   VistaTextStyles.tabular,
                                             ),
                                           ),
-                                          const SizedBox(height: 4),
+                                          const SizedBox(height: VistaSpace.xs),
                                           Text(
                                             '${widget.renterName} · KYC Valid (KTP)',
                                             style: const TextStyle(
-                                              fontSize: 11.5,
+                                              fontSize: 12,
                                               fontWeight: FontWeight.w600,
-                                              color: Color(0xFF5EEAD4),
+                                              color:
+                                                  VistaColors.accentTealBright,
                                             ),
                                           ),
                                         ],
@@ -841,7 +842,7 @@ class _LabeledField extends StatelessWidget {
   }
 }
 
-/// 40 / Owner — Pencairan, Staf & Kebijakan (1:1 Figcraft Minimalism)
+/// 40 / Owner: Pencairan, Staf & Kebijakan
 class OwnerFinancePage extends StatefulWidget {
   const OwnerFinancePage({super.key});
 

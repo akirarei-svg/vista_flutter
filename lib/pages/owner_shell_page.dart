@@ -7,7 +7,7 @@ import '../widgets/vista_motion.dart';
 import 'login_page.dart';
 import 'owner_subpages.dart';
 
-/// Portal Pemilik Toko (Screens 30–35, 39, 40 — 1:1 Figcraft Minimalism)
+/// Portal Pemilik Toko (Screens 30-35, 39, 40)
 class OwnerShellPage extends StatefulWidget {
   const OwnerShellPage({
     super.key,
@@ -231,7 +231,12 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     ];
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+      padding: const EdgeInsets.fromLTRB(
+        VistaSpace.lg,
+        VistaSpace.base,
+        VistaSpace.lg,
+        VistaSpace.xl,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -253,7 +258,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                             style: VistaTextStyles.pageTitle,
                           ),
                         ),
-                        const SizedBox(height: 5),
+                        const SizedBox(height: VistaSpace.xs),
                         const VistaStatusBadge(
                           label: 'Studio Terverifikasi',
                           backgroundColor: VistaColors.accentTeal,
@@ -262,26 +267,28 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: VistaSpace.md),
                   ElevatedButton(
                     key: const Key('owner_scan_qr_button'),
                     onPressed: () => _openCounterQr(),
                     style: VistaTheme.compactElevated(
-                      minWidth: 86,
+                      minWidth: 88,
                       height: 36,
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: VistaSpace.base,
+                      ),
                     ),
                     child: const Text('SCAN QR'),
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: VistaSpace.base),
               // Compact Dark Sculptural Revenue Card (1:1 Figcraft 30)
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: VistaColors.dark,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(VistaRadius.lg),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
@@ -289,46 +296,43 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                     // Deep-teal editorial accent circle on right half
                     Positioned(
                       right: -28,
-                      top: -22,
+                      top: -24,
                       child: ExcludeSemantics(
                         child: Container(
                           width: 164,
                           height: 164,
                           decoration: const BoxDecoration(
-                            color: Color(0x660B7A75),
+                            color: VistaColors.accentOnDarkSoft,
                             shape: BoxShape.circle,
                           ),
                         ),
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(18, 18, 16, 16),
+                      padding: const EdgeInsets.all(VistaSpace.base),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
                             'PENDAPATAN BERSIH · DES 2026',
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              letterSpacing: 0.9,
-                              color: Color(0xFFC4CBD4),
+                              letterSpacing: 0.8,
+                              color: VistaColors.inkOnDarkMuted,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: VistaSpace.sm),
                           Text(
                             VistaAppState.formatRupiah(
                               _state.ownerMonthlyRevenue,
                             ),
-                            style: const TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.5,
+                            style: VistaTextStyles.heroMetric.copyWith(
+                              fontSize: 24,
                               color: VistaColors.inkOnDark,
-                              fontFeatures: VistaTextStyles.tabular,
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: VistaSpace.md),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -336,24 +340,24 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                                 child: Text(
                                   '8 Aktif · 42 Unit QR · 64 Order',
                                   style: TextStyle(
-                                    fontSize: 11.5,
-                                    color: Color(0xFFC4CBD4),
+                                    fontSize: 12,
+                                    color: VistaColors.inkOnDarkMuted,
                                     fontFeatures: VistaTextStyles.tabular,
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 8),
+                              const SizedBox(width: VistaSpace.sm),
                               ElevatedButton(
                                 key: const Key('owner_payout_shortcut'),
                                 style: VistaTheme.compactElevated(
                                   backgroundColor: VistaColors.surface,
                                   foregroundColor: VistaColors.inkPrimary,
                                   minWidth: 96,
-                                  height: 34,
+                                  height: 36,
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
+                                    horizontal: VistaSpace.base,
                                   ),
-                                  letterSpacing: 0.7,
+                                  letterSpacing: 0.6,
                                 ),
                                 onPressed: _openFinance,
                                 child: const Text('PENCAIRAN'),
@@ -366,7 +370,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: VistaSpace.lg),
               // Open 7-day trend bar chart directly on white canvas (matches Figcraft 30)
               const Row(
                 children: [

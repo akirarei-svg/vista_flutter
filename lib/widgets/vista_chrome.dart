@@ -19,7 +19,10 @@ class VistaTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: VistaSpace.sm,
+        vertical: VistaSpace.xs,
+      ),
       child: Row(
         children: [
           if (showBack)
@@ -29,12 +32,12 @@ class VistaTopBar extends StatelessWidget {
               onPressed: onBack ?? () => Navigator.of(context).maybePop(),
               icon: const Icon(
                 Icons.chevron_left_rounded,
-                size: 26,
+                size: 24,
                 color: VistaColors.inkPrimary,
               ),
             )
           else
-            const SizedBox(width: 48, height: 48),
+            const SizedBox(width: VistaSpace.xxl, height: VistaSpace.xxl),
           Expanded(
             child: title == null
                 ? const SizedBox.shrink()
@@ -44,7 +47,7 @@ class VistaTopBar extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: VistaColors.inkSecondary,
                     ),
@@ -53,7 +56,7 @@ class VistaTopBar extends StatelessWidget {
           if (trailing != null)
             trailing!
           else
-            const SizedBox(width: 48, height: 48),
+            const SizedBox(width: VistaSpace.xxl, height: VistaSpace.xxl),
         ],
       ),
     );
@@ -100,23 +103,25 @@ class VistaUnderlineTabBar extends StatelessWidget {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   constraints: const BoxConstraints(
-                    minHeight: 48,
-                    minWidth: 48,
+                    minHeight: VistaSpace.xxl,
+                    minWidth: VistaSpace.xxl,
                   ),
-                  margin: EdgeInsets.only(right: index < tabs.length - 1 ? 20 : 0),
+                  margin: EdgeInsets.only(
+                    right: index < tabs.length - 1 ? VistaSpace.lg : 0,
+                  ),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
                         color: active ? VistaColors.dark : Colors.transparent,
-                        width: 2.0,
+                        width: 2,
                       ),
                     ),
                   ),
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 12,
                       fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                       color: active
                           ? VistaColors.inkPrimary
@@ -133,7 +138,9 @@ class VistaUnderlineTabBar extends StatelessWidget {
   }
 }
 
-/// Clean white editorial bottom navigation bar with mint active pill.
+typedef VistaNavItem = ({String label, IconData icon, IconData activeIcon});
+
+/// Clean white editorial bottom navigation bar with outlined -> filled active icon transition.
 class VistaBottomNavBar extends StatelessWidget {
   const VistaBottomNavBar({
     super.key,
@@ -144,20 +151,52 @@ class VistaBottomNavBar extends StatelessWidget {
 
   final int currentIndex;
   final ValueChanged<int> onSelected;
-  final List<({String label, IconData icon})> items;
+  final List<VistaNavItem> items;
 
-  static const List<({String label, IconData icon})> renterItems = [
-    (label: 'Beranda', icon: Icons.home_outlined),
-    (label: 'Jelajah', icon: Icons.explore_outlined),
-    (label: 'Sewaan', icon: Icons.shopping_bag_outlined),
-    (label: 'Profil', icon: Icons.person_outline_rounded),
+  static const List<VistaNavItem> renterItems = [
+    (
+      label: 'Beranda',
+      icon: Icons.home_outlined,
+      activeIcon: Icons.home_rounded,
+    ),
+    (
+      label: 'Jelajah',
+      icon: Icons.explore_outlined,
+      activeIcon: Icons.explore_rounded,
+    ),
+    (
+      label: 'Sewaan',
+      icon: Icons.shopping_bag_outlined,
+      activeIcon: Icons.shopping_bag_rounded,
+    ),
+    (
+      label: 'Profil',
+      icon: Icons.person_outline_rounded,
+      activeIcon: Icons.person_rounded,
+    ),
   ];
 
-  static const List<({String label, IconData icon})> ownerItems = [
-    (label: 'Ringkasan', icon: Icons.grid_view_outlined),
-    (label: 'Alat', icon: Icons.camera_alt_outlined),
-    (label: 'Pesanan', icon: Icons.calendar_today_outlined),
-    (label: 'Toko', icon: Icons.storefront_outlined),
+  static const List<VistaNavItem> ownerItems = [
+    (
+      label: 'Ringkasan',
+      icon: Icons.grid_view_outlined,
+      activeIcon: Icons.grid_view_rounded,
+    ),
+    (
+      label: 'Alat',
+      icon: Icons.camera_alt_outlined,
+      activeIcon: Icons.camera_alt_rounded,
+    ),
+    (
+      label: 'Pesanan',
+      icon: Icons.calendar_today_outlined,
+      activeIcon: Icons.calendar_today_rounded,
+    ),
+    (
+      label: 'Toko',
+      icon: Icons.storefront_outlined,
+      activeIcon: Icons.storefront_rounded,
+    ),
   ];
 
   @override
@@ -172,7 +211,10 @@ class VistaBottomNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(
+            horizontal: VistaSpace.sm,
+            vertical: VistaSpace.xs,
+          ),
           child: Row(
             children: List.generate(items.length, (index) {
               final item = items[index];
@@ -184,10 +226,10 @@ class VistaBottomNavBar extends StatelessWidget {
                   label: item.label,
                   child: InkWell(
                     key: Key('nav_tab_${item.label.toLowerCase()}'),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(VistaRadius.md),
                     onTap: () => onSelected(index),
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 50),
+                      constraints: const BoxConstraints(minHeight: 52),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -196,30 +238,33 @@ class VistaBottomNavBar extends StatelessWidget {
                             duration: const Duration(milliseconds: 180),
                             curve: Curves.easeOutCubic,
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 4,
+                              horizontal: VistaSpace.base,
+                              vertical: VistaSpace.xs,
                             ),
                             decoration: BoxDecoration(
                               color: active
                                   ? VistaColors.accentTealTint
                                   : Colors.transparent,
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius:
+                                  BorderRadius.circular(VistaRadius.pill),
                             ),
-                            child: Icon(
-                              item.icon,
-                              size: 20,
-                              color: active
-                                  ? VistaColors.accentTeal
-                                  : VistaColors.inkSecondary,
+                            child: ExcludeSemantics(
+                              child: Icon(
+                                active ? item.activeIcon : item.icon,
+                                size: 20,
+                                color: active
+                                    ? VistaColors.accentTeal
+                                    : VistaColors.inkSecondary,
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: VistaSpace.xs),
                           Text(
                             item.label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 10.5,
+                              fontSize: 11,
                               fontWeight:
                                   active ? FontWeight.w700 : FontWeight.w500,
                               color: active
@@ -241,14 +286,14 @@ class VistaBottomNavBar extends StatelessWidget {
   }
 }
 
-/// Subtle Swiss dot-grid background accent used on Onboarding, Login, Promo, and QR Pass.
+/// Subtle Swiss optical dot-matrix motif used sparingly on brand surfaces.
 class VistaDotGrid extends StatelessWidget {
   const VistaDotGrid({
     super.key,
     this.width = 112,
-    this.height = 92,
-    this.step = 14,
-    this.dotColor = const Color(0x558A9199),
+    this.height = 96,
+    this.step = 16,
+    this.dotColor = const Color(0x4D8A9199),
   });
 
   final double width;
@@ -278,7 +323,7 @@ class _VistaDotGridPainter extends CustomPainter {
     final paint = Paint()..color = dotColor;
     for (var x = step / 2; x < size.width; x += step) {
       for (var y = step / 2; y < size.height; y += step) {
-        canvas.drawCircle(Offset(x, y), 1.05, paint);
+        canvas.drawCircle(Offset(x, y), 1.0, paint);
       }
     }
   }
@@ -289,7 +334,7 @@ class _VistaDotGridPainter extends CustomPainter {
   }
 }
 
-/// Soft editorial status pill badge (e.g., Tersedia, Studio Terverifikasi, Kembali Hari Ini).
+/// Functional status badge (only for real operational states).
 class VistaStatusBadge extends StatelessWidget {
   const VistaStatusBadge({
     super.key,
@@ -305,19 +350,23 @@ class VistaStatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+      padding: const EdgeInsets.symmetric(
+        horizontal: VistaSpace.sm,
+        vertical: VistaSpace.xs,
+      ),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(VistaRadius.sm - 2),
       ),
       child: Text(
         label,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 10,
+          fontSize: 11,
           fontWeight: FontWeight.w700,
           color: textColor,
+          height: 1.15,
         ),
       ),
     );

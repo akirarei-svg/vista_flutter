@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -193,7 +195,12 @@ class _ExploreViewState extends State<ExploreView> {
 
     return SingleChildScrollView(
       key: const ValueKey<String>('explore_list'),
-      padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
+      padding: const EdgeInsets.fromLTRB(
+        VistaSpace.lg,
+        VistaSpace.base,
+        VistaSpace.lg,
+        VistaSpace.xl,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -392,17 +399,26 @@ class _ExploreViewState extends State<ExploreView> {
                                       color: isSelected
                                           ? VistaColors.dark
                                           : VistaColors.accentTeal,
-                                      elevation: 3,
-                                      shadowColor: const Color(0x28111315),
-                                      borderRadius: BorderRadius.circular(10),
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          VistaRadius.sm,
+                                        ),
+                                        side: const BorderSide(
+                                          color: VistaColors.surface,
+                                          width: 1.5,
+                                        ),
+                                      ),
                                       child: InkWell(
                                         key: Key('map_pin_${studio.id}'),
-                                        borderRadius: BorderRadius.circular(10),
+                                        borderRadius: BorderRadius.circular(
+                                          VistaRadius.sm,
+                                        ),
                                         onTap: () => _selectStudioOnMap(studio),
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                            vertical: 8,
+                                            horizontal: VistaSpace.md,
+                                            vertical: VistaSpace.sm,
                                           ),
                                           child: Text(
                                             '${studio.shortName} · ${studio.distanceText}',
@@ -428,28 +444,42 @@ class _ExploreViewState extends State<ExploreView> {
                       ],
                     ),
                   ),
-                  // Recenter Yogyakarta button
+                  // Recenter Yogyakarta button (single purposeful frosted blur over live OSM tiles)
                   Positioned(
-                    right: 12,
-                    bottom: 12,
+                    right: VistaSpace.md,
+                    bottom: VistaSpace.md,
                     child: Semantics(
                       button: true,
                       label: 'Pusatkan peta ke Yogyakarta',
-                      child: Material(
-                        color: VistaColors.surface,
-                        elevation: 2,
-                        borderRadius: BorderRadius.circular(12),
-                        child: InkWell(
-                          key: const Key('map_recenter_button'),
-                          borderRadius: BorderRadius.circular(12),
-                          onTap: () => _mapController.move(_jogjaCenter, 13.0),
-                          child: const SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: Icon(
-                              Icons.my_location_rounded,
-                              color: VistaColors.accentTeal,
-                              size: 20,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(VistaRadius.md),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                          child: Material(
+                            color: VistaColors.surface.withValues(alpha: 0.84),
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(VistaRadius.md),
+                              side: const BorderSide(
+                                color: VistaColors.borderHairline,
+                                width: 1,
+                              ),
+                            ),
+                            child: InkWell(
+                              key: const Key('map_recenter_button'),
+                              borderRadius:
+                                  BorderRadius.circular(VistaRadius.md),
+                              onTap: () =>
+                                  _mapController.move(_jogjaCenter, 13.0),
+                              child: const SizedBox(
+                                width: VistaSpace.xxl,
+                                height: VistaSpace.xxl,
+                                child: Icon(
+                                  Icons.my_location_rounded,
+                                  color: VistaColors.accentTeal,
+                                  size: 20,
+                                ),
+                              ),
                             ),
                           ),
                         ),

@@ -29,24 +29,22 @@ class GearArtwork extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: Container(
+      child: SizedBox(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          color: VistaColors.surface,
-          borderRadius: BorderRadius.circular(size >= 80 ? 16 : 12),
-        ),
-        padding: EdgeInsets.all(size * 0.12),
-        child: CustomPaint(
-          painter: switch (type) {
-            GearArtworkType.mirrorlessCamera => _MirrorlessCameraPainter(),
-            GearArtworkType.cinemaCamera => _CinemaCameraPainter(),
-            GearArtworkType.zoomLens => _ZoomLensPainter(),
-            GearArtworkType.flashUnit => _FlashUnitPainter(),
-            GearArtworkType.drone => _DronePainter(),
-            GearArtworkType.cinemaLight => _CinemaLightPainter(),
-            GearArtworkType.wirelessMic => _WirelessMicPainter(),
-          },
+        child: Padding(
+          padding: EdgeInsets.all(size * 0.08),
+          child: CustomPaint(
+            painter: switch (type) {
+              GearArtworkType.mirrorlessCamera => _MirrorlessCameraPainter(),
+              GearArtworkType.cinemaCamera => _CinemaCameraPainter(),
+              GearArtworkType.zoomLens => _ZoomLensPainter(),
+              GearArtworkType.flashUnit => _FlashUnitPainter(),
+              GearArtworkType.drone => _DronePainter(),
+              GearArtworkType.cinemaLight => _CinemaLightPainter(),
+              GearArtworkType.wirelessMic => _WirelessMicPainter(),
+            },
+          ),
         ),
       ),
     );

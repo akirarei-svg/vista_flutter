@@ -281,7 +281,12 @@ class _HomePageState extends State<HomePage> {
     final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 10, 24, 28),
+      padding: const EdgeInsets.fromLTRB(
+        VistaSpace.lg,
+        VistaSpace.sm,
+        VistaSpace.lg,
+        VistaSpace.xl,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -608,24 +613,23 @@ class _EditorialHeroBanner extends StatelessWidget {
                 ),
                 // Left content column
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 18, 128, 18),
+                  padding: const EdgeInsets.fromLTRB(
+                    VistaSpace.base,
+                    VistaSpace.base,
+                    128,
+                    VistaSpace.base,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: const [
                       VistaStatusBadge(label: 'Tersedia'),
-                      SizedBox(height: 12),
+                      SizedBox(height: VistaSpace.md),
                       Text(
                         'Gear siap pakai\nlintas studio.',
-                        style: TextStyle(
-                          fontSize: 19,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.3,
-                          color: VistaColors.inkPrimary,
-                          height: 1.2,
-                        ),
+                        style: VistaTextStyles.pageTitle,
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: VistaSpace.sm),
                       Text(
                         'KYC 1x · Anti bentrok · QR',
                         style: VistaTextStyles.caption,
@@ -807,16 +811,16 @@ class _MinimalGearTile extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.bottomRight,
                         child: Container(
-                          width: 34,
-                          height: 34,
+                          width: VistaSpace.xl,
+                          height: VistaSpace.xl,
                           decoration: BoxDecoration(
                             color: VistaColors.dark,
-                            borderRadius: BorderRadius.circular(9),
+                            borderRadius: BorderRadius.circular(VistaRadius.sm),
                           ),
                           child: const Icon(
                             Icons.add_rounded,
                             color: VistaColors.inkOnDark,
-                            size: 19,
+                            size: 18,
                           ),
                         ),
                       ),

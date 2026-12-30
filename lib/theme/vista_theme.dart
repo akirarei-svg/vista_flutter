@@ -1,26 +1,49 @@
 import 'package:flutter/material.dart';
 
+/// Strict 8-point spatial grid tokens (4pt micro sub-step where needed).
+abstract final class VistaSpace {
+  static const double xs = 4;
+  static const double sm = 8;
+  static const double md = 12;
+  static const double base = 16;
+  static const double lg = 24;
+  static const double xl = 32;
+  static const double xxl = 48;
+}
+
+/// Deliberate border-radius hierarchy (never uniform pills everywhere).
+abstract final class VistaRadius {
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 16;
+  static const double pill = 999;
+}
+
+/// Core palette: 3 neutrals (#FFFFFF, #F4F5F6, #111315) + 1 deliberate accent (#0B7A75)
+/// + semantic warning/danger strictly for real operational states.
+/// All foreground/background pairs verified >= 4.5:1 WCAG AA.
 abstract final class VistaColors {
   static const Color canvas = Color(0xFFFFFFFF);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color subtle = Color(0xFFF4F5F6);
-  static const Color cardFill = Color(0xFFF6F7F6);
+  static const Color cardFill = Color(0xFFF4F5F6);
   static const Color inputFill = Color(0xFFF4F5F6);
   static const Color dark = Color(0xFF111315);
   static const Color darkElevated = Color(0xFF1E1F22);
 
   static const Color inkPrimary = Color(0xFF111315);
   static const Color inkSecondary = Color(0xFF525860);
-  // WCAG AA compliant muted ink on both #FFFFFF and #F4F5F6
   static const Color inkMuted = Color(0xFF5E656E);
   static const Color inkOnDark = Color(0xFFFFFFFF);
+  static const Color inkOnDarkMuted = Color(0xFFC4CBD4);
 
   static const Color borderHairline = Color(0xFFE8EBEE);
 
   static const Color accentTeal = Color(0xFF0B7A75);
   static const Color accentTealDeep = Color(0xFF085E5A);
   static const Color accentTealTint = Color(0xFFE6F4F3);
-  static const Color accentTealBright = Color(0xFF2DD4BF);
+  static const Color accentTealBright = Color(0xFF5EEAD4);
+  static const Color accentOnDarkSoft = Color(0x660B7A75);
 
   static const Color warningBg = Color(0xFFFEF3C7);
   static const Color warningInk = Color(0xFF92400E);
@@ -28,33 +51,18 @@ abstract final class VistaColors {
   static const Color dangerInk = Color(0xFF991B1B);
 }
 
+/// Strict 6-step modular integer type scale: 28 / 24 / 20 / 16 / 14 / 12 (+ 11 micro).
 abstract final class VistaTextStyles {
   static const List<FontFeature> tabular = <FontFeature>[
     FontFeature.tabularFigures(),
   ];
 
   static const TextStyle wordmark = TextStyle(
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: FontWeight.w800,
-    letterSpacing: 3.4,
+    letterSpacing: 3.2,
     color: VistaColors.inkPrimary,
     height: 1.1,
-  );
-
-  static const TextStyle displayTitle = TextStyle(
-    fontSize: 23,
-    fontWeight: FontWeight.w800,
-    letterSpacing: -0.45,
-    color: VistaColors.inkPrimary,
-    height: 1.2,
-  );
-
-  static const TextStyle pageTitle = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.w800,
-    letterSpacing: -0.35,
-    color: VistaColors.inkPrimary,
-    height: 1.22,
   );
 
   static const TextStyle heroMetric = TextStyle(
@@ -66,23 +74,39 @@ abstract final class VistaTextStyles {
     height: 1.15,
   );
 
-  static const TextStyle sectionTitle = TextStyle(
-    fontSize: 15.5,
+  static const TextStyle displayTitle = TextStyle(
+    fontSize: 24,
     fontWeight: FontWeight.w800,
+    letterSpacing: -0.5,
+    color: VistaColors.inkPrimary,
+    height: 1.2,
+  );
+
+  static const TextStyle pageTitle = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.35,
+    color: VistaColors.inkPrimary,
+    height: 1.25,
+  );
+
+  static const TextStyle sectionTitle = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
     letterSpacing: -0.2,
     color: VistaColors.inkPrimary,
-    height: 1.28,
+    height: 1.3,
   );
 
   static const TextStyle cardTitle = TextStyle(
-    fontSize: 13.5,
+    fontSize: 14,
     fontWeight: FontWeight.w700,
     color: VistaColors.inkPrimary,
     height: 1.3,
   );
 
   static const TextStyle price = TextStyle(
-    fontSize: 13.5,
+    fontSize: 14,
     fontWeight: FontWeight.w800,
     color: VistaColors.accentTeal,
     fontFeatures: tabular,
@@ -90,44 +114,52 @@ abstract final class VistaTextStyles {
   );
 
   static const TextStyle body = TextStyle(
-    fontSize: 12.5,
+    fontSize: 14,
     fontWeight: FontWeight.w400,
     color: VistaColors.inkSecondary,
-    height: 1.48,
+    height: 1.45,
   );
 
   static const TextStyle label = TextStyle(
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: FontWeight.w600,
     color: VistaColors.inkPrimary,
-    height: 1.3,
+    height: 1.33,
   );
 
   static const TextStyle caption = TextStyle(
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
     color: VistaColors.inkSecondary,
     fontFeatures: tabular,
-    height: 1.35,
+    height: 1.33,
   );
 
   static const TextStyle link = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w700,
     color: VistaColors.accentTeal,
-    height: 1.3,
+    height: 1.33,
+  );
+
+  static const TextStyle micro = TextStyle(
+    fontSize: 11,
+    fontWeight: FontWeight.w700,
+    color: VistaColors.inkSecondary,
+    height: 1.2,
   );
 }
 
 abstract final class VistaTheme {
-  /// Compact visual button (38px tall visually, padded to 48dp hit target for WCAG).
+  /// Compact editorial button (40px visual height, 48dp padded WCAG tap target).
   static ButtonStyle compactElevated({
     Color backgroundColor = VistaColors.dark,
     Color foregroundColor = VistaColors.inkOnDark,
     double minWidth = 72,
-    double height = 38,
-    EdgeInsetsGeometry padding = const EdgeInsets.symmetric(horizontal: 14),
-    double letterSpacing = 0.9,
+    double height = 40,
+    EdgeInsetsGeometry padding =
+        const EdgeInsets.symmetric(horizontal: VistaSpace.base),
+    double letterSpacing = 0.8,
   }) {
     return ElevatedButton.styleFrom(
       backgroundColor: backgroundColor,
@@ -137,21 +169,22 @@ abstract final class VistaTheme {
       padding: padding,
       tapTargetSize: MaterialTapTargetSize.padded,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(VistaRadius.sm),
       ),
       textStyle: TextStyle(
-        fontSize: 11,
-        fontWeight: FontWeight.w800,
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
         letterSpacing: letterSpacing,
       ),
     );
   }
 
-  /// Compact outlined button (38px tall visually, padded to 48dp hit target for WCAG).
+  /// Compact outlined button (40px visual height, 48dp padded WCAG tap target).
   static ButtonStyle compactOutlined({
     double minWidth = 72,
-    double height = 38,
-    EdgeInsetsGeometry padding = const EdgeInsets.symmetric(horizontal: 14),
+    double height = 40,
+    EdgeInsetsGeometry padding =
+        const EdgeInsets.symmetric(horizontal: VistaSpace.base),
   }) {
     return OutlinedButton.styleFrom(
       backgroundColor: VistaColors.surface,
@@ -161,10 +194,10 @@ abstract final class VistaTheme {
       tapTargetSize: MaterialTapTargetSize.padded,
       side: const BorderSide(color: VistaColors.borderHairline, width: 1.1),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(VistaRadius.sm),
       ),
       textStyle: const TextStyle(
-        fontSize: 11.5,
+        fontSize: 12,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.2,
       ),
@@ -196,38 +229,38 @@ abstract final class VistaTheme {
         filled: true,
         fillColor: VistaColors.inputFill,
         hintStyle: const TextStyle(
-          fontSize: 12.5,
+          fontSize: 14,
           color: VistaColors.inkMuted,
           fontWeight: FontWeight.w400,
         ),
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 12,
+          horizontal: VistaSpace.base,
+          vertical: VistaSpace.md,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(VistaRadius.sm),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(VistaRadius.sm),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(VistaRadius.sm),
           borderSide: const BorderSide(
             color: VistaColors.dark,
-            width: 1.3,
+            width: 1.5,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(VistaRadius.sm),
           borderSide: const BorderSide(
             color: VistaColors.dangerInk,
-            width: 1.3,
+            width: 1.5,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(VistaRadius.sm),
           borderSide: const BorderSide(
             color: VistaColors.dangerInk,
             width: 1.5,
@@ -238,16 +271,16 @@ abstract final class VistaTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: VistaColors.dark,
           foregroundColor: VistaColors.inkOnDark,
-          minimumSize: const Size(double.infinity, 46),
+          minimumSize: const Size(double.infinity, VistaSpace.xxl),
           tapTargetSize: MaterialTapTargetSize.padded,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(VistaRadius.sm),
           ),
           textStyle: const TextStyle(
-            fontSize: 11.5,
+            fontSize: 12,
             fontWeight: FontWeight.w800,
-            letterSpacing: 1.1,
+            letterSpacing: 1.0,
           ),
         ),
       ),
@@ -255,24 +288,27 @@ abstract final class VistaTheme {
         style: OutlinedButton.styleFrom(
           backgroundColor: VistaColors.surface,
           foregroundColor: VistaColors.inkPrimary,
-          minimumSize: const Size(double.infinity, 44),
+          minimumSize: const Size(double.infinity, VistaSpace.xxl),
           tapTargetSize: MaterialTapTargetSize.padded,
           side: const BorderSide(color: VistaColors.borderHairline, width: 1.1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(VistaRadius.sm),
           ),
           textStyle: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
-            letterSpacing: 0.3,
+            letterSpacing: 0.2,
           ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: VistaColors.accentTeal,
-          minimumSize: const Size(48, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          minimumSize: const Size(VistaSpace.xxl, VistaSpace.xxl),
+          padding: const EdgeInsets.symmetric(
+            horizontal: VistaSpace.sm,
+            vertical: VistaSpace.sm,
+          ),
           textStyle: VistaTextStyles.link,
         ),
       ),
