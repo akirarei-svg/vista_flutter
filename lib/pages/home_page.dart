@@ -498,12 +498,15 @@ class _EditorialHeroBanner extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 152),
+            constraints: const BoxConstraints(
+              minWidth: double.infinity,
+              minHeight: 148,
+            ),
             child: Stack(
               children: [
                 // Subtle Swiss dot grid on right half
                 const Positioned(
-                  right: 68,
+                  right: 72,
                   top: 14,
                   child: VistaDotGrid(
                     width: 96,
@@ -514,22 +517,22 @@ class _EditorialHeroBanner extends StatelessWidget {
                 ),
                 // Protruding dark obsidian circle with "24 Jam ->"
                 Positioned(
-                  right: -36,
-                  top: 14,
+                  right: -34,
+                  top: 12,
                   child: ExcludeSemantics(
                     child: Container(
-                      width: 158,
-                      height: 158,
+                      width: 156,
+                      height: 156,
                       decoration: const BoxDecoration(
                         color: VistaColors.dark,
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.centerLeft,
-                      padding: const EdgeInsets.only(left: 28, bottom: 18),
+                      padding: const EdgeInsets.only(left: 30, bottom: 20),
                       child: const Text(
                         '24 Jam →',
                         style: TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 13,
                           fontWeight: FontWeight.w800,
                           color: VistaColors.inkOnDark,
                           fontFeatures: VistaTextStyles.tabular,
