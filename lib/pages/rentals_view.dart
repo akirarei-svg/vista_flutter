@@ -6,6 +6,7 @@ import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
 import 'extend_rental_page.dart';
 import 'qr_pass_page.dart';
+import 'renter_account_pages.dart';
 
 enum RentalStatusTab { aktif, menunggu, selesai }
 
@@ -314,18 +315,51 @@ class _RentalsViewState extends State<RentalsView> {
               const SizedBox(height: 16),
               if (orders.isEmpty)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 48),
+                  padding: const EdgeInsets.symmetric(vertical: 36),
                   child: Center(
                     child: Column(
-                      children: const [
-                        Icon(
-                          Icons.shopping_bag_outlined,
-                          size: 34,
-                          color: VistaColors.inkSecondary,
+                      children: [
+                        SizedBox(
+                          width: 148,
+                          height: 120,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              const Positioned(
+                                right: 8,
+                                top: 6,
+                                child: VistaDotGrid(
+                                  width: 60,
+                                  height: 60,
+                                  step: 14,
+                                ),
+                              ),
+                              Container(
+                                width: 88,
+                                height: 88,
+                                decoration: const BoxDecoration(
+                                  color: VistaColors.cardFill,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.shopping_bag_outlined,
+                                  size: 34,
+                                  color: VistaColors.inkPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        SizedBox(height: 10),
-                        Text(
-                          'Belum ada pesanan menunggu konfirmasi.',
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Belum ada sewaan menunggu.',
+                          textAlign: TextAlign.center,
+                          style: VistaTextStyles.sectionTitle,
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Pesanan baru akan muncul di sini sambil menunggu konfirmasi studio.',
+                          textAlign: TextAlign.center,
                           style: VistaTextStyles.body,
                         ),
                       ],
@@ -351,8 +385,10 @@ class _RentalsViewState extends State<RentalsView> {
                             } else if (orders[i].primaryAction == 'KEMBALIKAN') {
                               _handleReturn(orders[i]);
                             } else {
-                              _showToast(
-                                'Membuka form ulasan untuk ${orders[i].gearName}.',
+                              Navigator.of(context).push(
+                                VistaPageRoute<void>(
+                                  builder: (_) => const WishlistReviewPage(),
+                                ),
                               );
                             }
                           },

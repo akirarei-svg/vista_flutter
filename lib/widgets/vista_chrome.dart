@@ -139,16 +139,25 @@ class VistaBottomNavBar extends StatelessWidget {
     super.key,
     required this.currentIndex,
     required this.onSelected,
+    this.items = renterItems,
   });
 
   final int currentIndex;
   final ValueChanged<int> onSelected;
+  final List<({String label, IconData icon})> items;
 
-  static const List<({String label, IconData icon})> _items = [
+  static const List<({String label, IconData icon})> renterItems = [
     (label: 'Beranda', icon: Icons.home_outlined),
     (label: 'Jelajah', icon: Icons.explore_outlined),
     (label: 'Sewaan', icon: Icons.shopping_bag_outlined),
     (label: 'Profil', icon: Icons.person_outline_rounded),
+  ];
+
+  static const List<({String label, IconData icon})> ownerItems = [
+    (label: 'Ringkasan', icon: Icons.grid_view_outlined),
+    (label: 'Alat', icon: Icons.camera_alt_outlined),
+    (label: 'Pesanan', icon: Icons.receipt_long_outlined),
+    (label: 'Toko', icon: Icons.storefront_outlined),
   ];
 
   @override
@@ -165,8 +174,8 @@ class VistaBottomNavBar extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           child: Row(
-            children: List.generate(_items.length, (index) {
-              final item = _items[index];
+            children: List.generate(items.length, (index) {
+              final item = items[index];
               final active = index == currentIndex;
               return Expanded(
                 child: Semantics(

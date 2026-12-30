@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'pages/home_page.dart';
 import 'pages/login_page.dart';
 import 'pages/onboarding_page.dart';
+import 'pages/owner_shell_page.dart';
 import 'pages/register_page.dart';
 import 'pages/search_page.dart';
 import 'pages/splash_page.dart';
@@ -51,6 +52,10 @@ class VistaApp extends StatelessWidget {
           HomePage.routeName => VistaPageRoute<void>(
               settings: settings,
               builder: (_) => const HomePage(),
+            ),
+          OwnerShellPage.routeName => VistaPageRoute<void>(
+              settings: settings,
+              builder: (_) => const OwnerShellPage(),
             ),
           SearchPage.routeName => VistaPageRoute<void>(
               settings: settings,

@@ -5,6 +5,7 @@ import '../theme/vista_theme.dart';
 import '../widgets/gear_artwork.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
+import 'store_profile_page.dart';
 
 class ExploreStudio {
   const ExploreStudio({
@@ -161,6 +162,17 @@ class _ExploreViewState extends State<ExploreView> {
     _mapController.move(studio.coordinates, 14.0);
   }
 
+  void _openStoreProfile(ExploreStudio studio) {
+    Navigator.of(context).push(
+      VistaPageRoute<void>(
+        builder: (_) => StoreProfilePage(
+          storeName: studio.name,
+          city: widget.location,
+        ),
+      ),
+    );
+  }
+
   void _showToast(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -275,9 +287,7 @@ class _ExploreViewState extends State<ExploreView> {
                       if (i > 0) const SizedBox(height: 22),
                       _MinimalStudioCard(
                         studio: studios[i],
-                        onOpenStore: () => _showToast(
-                          'Membuka katalog ${studios[i].name}.',
-                        ),
+                        onOpenStore: () => _openStoreProfile(studios[i]),
                         onLocateOnMap: () {
                           setState(() {
                             _selectedStudioId = studios[i].id;
@@ -496,9 +506,7 @@ class _ExploreViewState extends State<ExploreView> {
                       children: [
                         Expanded(
                           child: ElevatedButton(
-                            onPressed: () => _showToast(
-                              'Membuka katalog ${selected.name}.',
-                            ),
+                            onPressed: () => _openStoreProfile(selected),
                             child: const Text('LIHAT TOKO'),
                           ),
                         ),

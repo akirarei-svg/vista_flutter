@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import '../data/mock_catalog.dart';
 import '../theme/vista_theme.dart';
 import '../widgets/gear_artwork.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
+import 'compare_gear_page.dart';
+import 'product_detail_page.dart';
 
 class SearchResultItem {
   const SearchResultItem({
@@ -159,104 +162,33 @@ class _SearchPageState extends State<SearchPage> {
     return filtered;
   }
 
-  void _toggleCompare(SearchResultItem item) {
-    setState(() {
-      if (_compareIds.contains(item.id)) {
-        _compareIds.remove(item.id);
-      } else {
-        _compareIds.add(item.id);
-      }
-    });
+  void _openGearDetail(SearchResultItem item) {
+    final matched = VistaMockCatalog.gears.where((g) => g.id == item.id).firstOrNull ??
+        GearItem(
+          id: item.id,
+          name: item.name,
+          storeName: '${item.storeName} Studio',
+          category: item.isEMount ? GearCategory.kamera : GearCategory.lighting,
+          mountTag: item.isEMount ? 'E-Mount' : 'Universal',
+          rating: item.rating.replaceAll(',', '.'),
+          priceShort: item.priceShort,
+          priceUnit: 'tarif /24j',
+          dailyPrice: item.pricePerDay,
+          specs: '${item.badgeLabel} · ${item.storeName} · ${item.distanceText}',
+          artwork: item.artwork,
+        );
+    Navigator.of(context).push(
+      VistaPageRoute<void>(
+        builder: (_) => ProductDetailPage(gear: matched),
+      ),
+    );
   }
 
-  void _openCompareSheet() {
-    final items =
-        _catalog.where((item) => _compareIds.contains(item.id)).toList();
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: VistaColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+  void _openComparePage() {
+    Navigator.of(context).push(
+      VistaPageRoute<void>(
+        builder: (_) => const CompareGearPage(),
       ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Bandingkan Gear (${items.length})',
-                        style: VistaTextStyles.sectionTitle,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Tutup',
-                      onPressed: () => Navigator.of(sheetContext).pop(),
-                      icon: const Icon(
-                        Icons.close,
-                        color: VistaColors.inkPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                if (items.isEmpty)
-                  const Text(
-                    'Ketuk kartu gear untuk menambahkan ke perbandingan.',
-                    style: VistaTextStyles.body,
-                  )
-                else
-                  ...items.map(
-                    (item) => Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 48,
-                            height: 48,
-                            decoration: BoxDecoration(
-                              color: VistaColors.cardFill,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Center(
-                              child: GearArtwork(type: item.artwork, size: 40),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  item.name,
-                                  style: VistaTextStyles.cardTitle,
-                                ),
-                                Text(
-                                  '${item.storeName} · ${item.distanceText} · ★ ${item.rating}',
-                                  style: VistaTextStyles.caption,
-                                ),
-                              ],
-                            ),
-                          ),
-                          Text(
-                            '${item.priceShort}/24j',
-                            style: VistaTextStyles.price.copyWith(fontSize: 13),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 
@@ -371,7 +303,7 @@ class _SearchPageState extends State<SearchPage> {
                         ),
                         TextButton(
                           key: const Key('search_compare_button'),
-                          onPressed: _openCompareSheet,
+                          onPressed: _openComparePage,
                           style: TextButton.styleFrom(
                             foregroundColor: VistaColors.accentTeal,
                             minimumSize: const Size(48, 48),
@@ -450,7 +382,7 @@ class _SearchPageState extends State<SearchPage> {
             _MinimalSearchCard(
               item: items[i],
               inCompare: _compareIds.contains(items[i].id),
-              onTap: () => _toggleCompare(items[i]),
+              onTap: () => _openGearDetail(items[i]),
             ),
           ],
         ],
@@ -472,7 +404,7 @@ class _SearchPageState extends State<SearchPage> {
                 child: _MinimalSearchCard(
                   item: left,
                   inCompare: _compareIds.contains(left.id),
-                  onTap: () => _toggleCompare(left),
+                  onTap: () => _openGearDetail(left),
                 ),
               ),
             ),
@@ -485,7 +417,7 @@ class _SearchPageState extends State<SearchPage> {
                       child: _MinimalSearchCard(
                         item: right,
                         inCompare: _compareIds.contains(right.id),
-                        onTap: () => _toggleCompare(right),
+                        onTap: () => _openGearDetail(right),
                       ),
                     ),
             ),

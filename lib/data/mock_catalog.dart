@@ -22,6 +22,8 @@ class GearItem {
     required this.rating,
     required this.priceShort,
     required this.priceUnit,
+    required this.dailyPrice,
+    required this.specs,
     required this.artwork,
   });
 
@@ -33,6 +35,8 @@ class GearItem {
   final String rating;
   final String priceShort;
   final String priceUnit;
+  final int dailyPrice;
+  final String specs;
   final GearArtworkType artwork;
 }
 
@@ -76,6 +80,8 @@ abstract final class VistaMockCatalog {
       rating: '4.9',
       priceShort: 'Rp 450rb',
       priceUnit: 'tarif /24j',
+      dailyPrice: 450000,
+      specs: '61MP Full-Frame · 8K 24p · 2x NP-FZ100 · Tas',
       artwork: GearArtworkType.mirrorlessCamera,
     ),
     GearItem(
@@ -87,6 +93,8 @@ abstract final class VistaMockCatalog {
       rating: '4.8',
       priceShort: 'Rp 240rb',
       priceUnit: 'tarif /24j',
+      dailyPrice: 240000,
+      specs: 'f/2.8 Constant · Nano AR II · Hood & Pouch',
       artwork: GearArtworkType.zoomLens,
     ),
     GearItem(
@@ -98,6 +106,8 @@ abstract final class VistaMockCatalog {
       rating: '4.8',
       priceShort: 'Rp 180rb',
       priceUnit: 'tarif /24j',
+      dailyPrice: 180000,
+      specs: '200W Bi-Color 2700K–6500K · Light Stand + Softbox',
       artwork: GearArtworkType.cinemaLight,
     ),
     GearItem(
@@ -109,6 +119,8 @@ abstract final class VistaMockCatalog {
       rating: '4.9',
       priceShort: 'Rp 140rb',
       priceUnit: 'tarif /24j',
+      dailyPrice: 140000,
+      specs: 'Dual TX + RX · 32-bit Float Internal · Charging Case',
       artwork: GearArtworkType.wirelessMic,
     ),
     GearItem(
@@ -120,6 +132,8 @@ abstract final class VistaMockCatalog {
       rating: '4.9',
       priceShort: 'Rp 650rb',
       priceUnit: 'tarif /24j',
+      dailyPrice: 650000,
+      specs: 'Hasselblad 4/3 CMOS · 3x Baterai · RC Pro',
       artwork: GearArtworkType.drone,
     ),
   ];

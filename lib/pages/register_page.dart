@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/vista_app_state.dart';
 import '../services/vista_api_service.dart';
 import '../theme/vista_theme.dart';
 import '../widgets/role_segmented_control.dart';
@@ -52,8 +53,17 @@ class _RegisterPageState extends State<RegisterPage> {
     final name = _nameController.text.trim();
     final email = _emailController.text.trim();
     final phone = _phoneController.text.trim();
+    final password = _passwordController.text;
     final role =
         _roleIndex == 0 ? AccountRole.penyewa : AccountRole.pemilikToko;
+
+    VistaAppState.instance.registerAccount(
+      name: name.isEmpty ? 'Raka Pratama' : name,
+      email: email.isEmpty ? 'raka@vista.id' : email,
+      phone: phone.isEmpty ? '+62 812 3456 7890' : phone,
+      password: password,
+      role: role,
+    );
 
     try {
       if (role == AccountRole.penyewa) {

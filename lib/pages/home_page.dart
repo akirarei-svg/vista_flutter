@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/mock_catalog.dart';
+import '../data/vista_app_state.dart';
 import '../services/vista_api_service.dart';
 import '../theme/vista_theme.dart';
 import '../widgets/gear_artwork.dart';
@@ -7,11 +8,14 @@ import '../widgets/role_segmented_control.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_logo.dart';
 import '../widgets/vista_motion.dart';
+import 'booking_flow_pages.dart';
 import 'explore_view.dart';
 import 'login_page.dart';
+import 'product_detail_page.dart';
 import 'profile_view.dart';
 import 'rentals_view.dart';
 import 'search_page.dart';
+import 'store_profile_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -42,10 +46,10 @@ class _HomePageState extends State<HomePage> {
 
   int _categoryIndex = 0;
   String _selectedLocation = VistaMockCatalog.locations.first;
-  int _bagCount = 2;
   int _navIndex = 0;
-  int _rentalsReloadTick = 0;
+  final int _rentalsReloadTick = 0;
   final VistaApiService _api = VistaApiService();
+  final VistaAppState _appState = VistaAppState.instance;
   List<RentalStore> _liveStores = VistaMockCatalog.stores;
 
   late UserProfileData _profile;
@@ -59,7 +63,18 @@ class _HomePageState extends State<HomePage> {
       phone: '+62 812 3456 7890',
       city: _selectedLocation,
     );
+    _appState.addListener(_onAppStateChanged);
     _loadStores();
+  }
+
+  @override
+  void dispose() {
+    _appState.removeListener(_onAppStateChanged);
+    super.dispose();
+  }
+
+  void _onAppStateChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadStores() async {
@@ -70,38 +85,6 @@ class _HomePageState extends State<HomePage> {
       }
     } catch (_) {
       // Fallback gracefully to bundled catalog when Laravel server is offline.
-    }
-  }
-
-  int _parseShortPrice(String priceShort) {
-    final digits = priceShort.replaceAll(RegExp(r'[^0-9]'), '');
-    final base = int.tryParse(digits) ?? 250;
-    return priceShort.toLowerCase().contains('rb') ? base * 1000 : base;
-  }
-
-  Future<void> _bookGearNow(GearItem item) async {
-    setState(() => _bagCount += 1);
-    try {
-      final created = await _api.createRental(
-        storeName: item.storeName,
-        itemName: item.name,
-        category: item.category.label,
-        renterName: _profile.name,
-        city: _selectedLocation,
-        grossAmount: _parseShortPrice(item.priceShort),
-      );
-      if (mounted) {
-        setState(() => _rentalsReloadTick += 1);
-        _showToast(
-          'Booking ${created.bookingCode} tersimpan ke MySQL VISTA.',
-        );
-      }
-    } catch (_) {
-      if (mounted) {
-        _showToast(
-          '${item.name} ditambahkan lokal (server Laravel belum aktif).',
-        );
-      }
     }
   }
 
@@ -177,75 +160,45 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _quickAddGear(GearItem item) {
-    setState(() => _bagCount += 1);
-    _showToast('${item.name} ditambahkan ke Tas sewa.');
+    _appState.addToCart(item);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('${item.name} ditambahkan ke Tas sewa.'),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 2),
+        action: SnackBarAction(
+          label: 'LIHAT TAS',
+          textColor: VistaColors.accentTealBright,
+          onPressed: _openCartPage,
+        ),
+      ),
+    );
   }
 
-  void _openRentSheet(GearItem item) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: VistaColors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+  void _openCartPage() {
+    Navigator.of(context).push(
+      VistaPageRoute<void>(
+        builder: (_) => const CartPage(),
       ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 64,
-                      height: 64,
-                      decoration: BoxDecoration(
-                        color: VistaColors.cardFill,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Center(
-                        child: GearArtwork(type: item.artwork, size: 54),
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(item.name, style: VistaTextStyles.sectionTitle),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${item.storeName} · ${item.mountTag}',
-                            style: VistaTextStyles.caption,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${item.priceShort} / 24 jam',
-                            style: VistaTextStyles.price,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.of(sheetContext).pop();
-                      _bookGearNow(item);
-                    },
-                    child: const Text('SEWA SEKARANG (SYNC MYSQL)'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+    );
+  }
+
+  void _openProductDetail(GearItem item) {
+    Navigator.of(context).push(
+      VistaPageRoute<void>(
+        builder: (_) => ProductDetailPage(gear: item),
+      ),
+    );
+  }
+
+  void _openStoreProfile(RentalStore store) {
+    Navigator.of(context).push(
+      VistaPageRoute<void>(
+        builder: (_) => StoreProfilePage(
+          storeName: store.name,
+          city: _selectedLocation,
+        ),
+      ),
     );
   }
 
@@ -373,11 +326,11 @@ class _HomePageState extends State<HomePage> {
                   const SizedBox(width: 6),
                   Semantics(
                     button: true,
-                    label: 'Tas sewa, $_bagCount item',
+                    label: 'Tas sewa, ${_appState.cartItemCount} item',
                     child: InkWell(
                       key: const Key('home_cart_button'),
                       customBorder: const StadiumBorder(),
-                      onTap: () => setState(() => _navIndex = 2),
+                      onTap: _openCartPage,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 48),
                         child: Center(
@@ -391,7 +344,7 @@ class _HomePageState extends State<HomePage> {
                               shape: StadiumBorder(),
                             ),
                             child: Text(
-                              'Tas ($_bagCount)',
+                              'Tas (${_appState.cartItemCount})',
                               style: const TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,
@@ -501,7 +454,7 @@ class _HomePageState extends State<HomePage> {
               _MinimalGearGrid(
                 items: gears,
                 singleColumn: largeText,
-                onTapCard: _openRentSheet,
+                onTapCard: _openProductDetail,
                 onTapAdd: _quickAddGear,
               ),
               const SizedBox(height: 18),
@@ -519,7 +472,7 @@ class _HomePageState extends State<HomePage> {
               _MinimalVerifiedStoreRow(
                 store: _liveStores.first,
                 city: _selectedLocation,
-                onTap: () => setState(() => _navIndex = 1),
+                onTap: () => _openStoreProfile(_liveStores.first),
               ),
             ],
           ),

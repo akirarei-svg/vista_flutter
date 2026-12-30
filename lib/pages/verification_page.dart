@@ -5,6 +5,7 @@ import '../widgets/role_segmented_control.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
 import 'home_page.dart';
+import 'owner_shell_page.dart';
 
 class VerificationPage extends StatefulWidget {
   const VerificationPage({
@@ -58,11 +59,16 @@ class _VerificationPageState extends State<VerificationPage> {
   void _handleVerify() {
     Navigator.of(context).pushAndRemoveUntil(
       VistaPageRoute<void>(
-        builder: (_) => HomePage(
-          userName: widget.userName,
-          userEmail: widget.email,
-          role: widget.role,
-        ),
+        builder: (_) => widget.role == AccountRole.pemilikToko
+            ? OwnerShellPage(
+                ownerName: widget.userName,
+                ownerEmail: widget.email,
+              )
+            : HomePage(
+                userName: widget.userName,
+                userEmail: widget.email,
+                role: widget.role,
+              ),
       ),
       (_) => false,
     );

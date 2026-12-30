@@ -4,6 +4,7 @@ import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
 import 'extend_rental_page.dart';
 import 'rentals_view.dart';
+import 'renter_account_pages.dart';
 
 class QrPassPage extends StatelessWidget {
   const QrPassPage({
@@ -141,10 +142,14 @@ class QrPassPage extends StatelessWidget {
                             ),
                             const Text('·', style: VistaTextStyles.caption),
                             TextButton(
-                              onPressed: () => _showToast(
-                                context,
-                                'Menghubungi WhatsApp studio.',
-                              ),
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  VistaPageRoute<void>(
+                                    builder: (_) =>
+                                        ChatPage(storeName: order.storeName),
+                                  ),
+                                );
+                              },
                               child: const Text('WhatsApp Toko'),
                             ),
                             const Text('·', style: VistaTextStyles.caption),

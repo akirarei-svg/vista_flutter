@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/vista_app_state.dart';
 import '../theme/vista_theme.dart';
 import '../widgets/google_logo_icon.dart';
 import '../widgets/role_segmented_control.dart';
@@ -7,6 +8,7 @@ import '../widgets/vista_logo.dart';
 import '../widgets/vista_motion.dart';
 import 'home_page.dart';
 import 'onboarding_page.dart';
+import 'owner_shell_page.dart';
 import 'register_page.dart';
 import 'verification_page.dart';
 
@@ -21,8 +23,10 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController(text: 'raka@vista.id');
-  final _passwordController = TextEditingController(text: 'vista2026');
+  final _emailController =
+      TextEditingController(text: VistaAppState.renterDemoEmail);
+  final _passwordController =
+      TextEditingController(text: VistaAppState.renterDemoPassword);
   final _emailFocus = FocusNode();
   final _passwordFocus = FocusNode();
 
@@ -39,22 +43,39 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _navigateToHome({String? overrideName}) {
-    final email = _emailController.text.trim();
-    final rawName = overrideName ?? email.split('@').first;
-    final displayName = (rawName.isEmpty || rawName.toLowerCase() == 'nama')
-        ? 'Raka Adriansyah'
-        : '${rawName[0].toUpperCase()}${rawName.substring(1)}';
-
+  void _routeForAccount(VistaUserAccount account) {
+    if (account.role == AccountRole.pemilikToko) {
+      Navigator.of(context).pushReplacement(
+        VistaPageRoute<void>(
+          builder: (_) => OwnerShellPage(
+            ownerName: account.name,
+            ownerEmail: account.email,
+          ),
+        ),
+      );
+      return;
+    }
     Navigator.of(context).pushReplacement(
       VistaPageRoute<void>(
         builder: (_) => HomePage(
-          userName: displayName,
-          userEmail: email.isEmpty ? 'raka@vista.id' : email,
-          role: AccountRole.penyewa,
+          userName: account.name,
+          userEmail: account.email,
+          role: account.role,
         ),
       ),
     );
+  }
+
+  void _fillDemoAccount({required bool isOwner}) {
+    setState(() {
+      _errorBanner = null;
+      _emailController.text = isOwner
+          ? VistaAppState.ownerDemoEmail
+          : VistaAppState.renterDemoEmail;
+      _passwordController.text = isOwner
+          ? VistaAppState.ownerDemoPassword
+          : VistaAppState.renterDemoPassword;
+    });
   }
 
   void _handleLogin() {
@@ -67,11 +88,30 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    _navigateToHome();
+    final account = VistaAppState.instance.authenticate(
+      _emailController.text.trim(),
+      _passwordController.text,
+    );
+
+    if (account == null) {
+      setState(() {
+        _errorBanner =
+            'Email atau kata sandi tidak cocok. Coba akun demo Penyewa (penyewa@vista.id / penyewa123) atau Pemilik Toko (pemilik@vista.id / pemilik123).';
+      });
+      return;
+    }
+
+    _routeForAccount(account);
   }
 
   void _handleGoogleLogin() {
-    _navigateToHome(overrideName: 'Raka Adriansyah');
+    final account = VistaAppState.instance.authenticate(
+      VistaAppState.renterDemoEmail,
+      VistaAppState.renterDemoPassword,
+    );
+    if (account != null) {
+      _routeForAccount(account);
+    }
   }
 
   void _openRecoveryPage() {
@@ -503,7 +543,112 @@ class _LoginPageState extends State<LoginPage> {
                                                 style: VistaTextStyles.caption,
                                               ),
                                             ),
-                                            const SizedBox(height: 18),
+                                            const SizedBox(height: 12),
+                                            Container(
+                                              width: double.infinity,
+                                              padding: const EdgeInsets.all(12),
+                                              decoration: BoxDecoration(
+                                                color: VistaColors.cardFill,
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                border: Border.all(
+                                                  color: VistaColors
+                                                      .borderHairline,
+                                                ),
+                                              ),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  const Text(
+                                                    'Akun Demo Cepat (ketuk untuk isi otomatis)',
+                                                    style: TextStyle(
+                                                      fontSize: 11.5,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      color: VistaColors
+                                                          .inkSecondary,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(height: 8),
+                                                  Wrap(
+                                                    spacing: 8,
+                                                    runSpacing: 8,
+                                                    children: [
+                                                      OutlinedButton(
+                                                        key: const Key(
+                                                          'demo_fill_renter',
+                                                        ),
+                                                        onPressed: () =>
+                                                            _fillDemoAccount(
+                                                          isOwner: false,
+                                                        ),
+                                                        style: OutlinedButton
+                                                            .styleFrom(
+                                                          minimumSize:
+                                                              const Size(
+                                                            120,
+                                                            48,
+                                                          ),
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                            horizontal: 12,
+                                                            vertical: 8,
+                                                          ),
+                                                        ),
+                                                        child: const Text(
+                                                          'Penyewa\npenyewa@vista.id · penyewa123',
+                                                          textAlign:
+                                                              TextAlign.left,
+                                                          style: TextStyle(
+                                                            fontSize: 11.5,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            height: 1.3,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      OutlinedButton(
+                                                        key: const Key(
+                                                          'demo_fill_owner',
+                                                        ),
+                                                        onPressed: () =>
+                                                            _fillDemoAccount(
+                                                          isOwner: true,
+                                                        ),
+                                                        style: OutlinedButton
+                                                            .styleFrom(
+                                                          minimumSize:
+                                                              const Size(
+                                                            120,
+                                                            48,
+                                                          ),
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                            horizontal: 12,
+                                                            vertical: 8,
+                                                          ),
+                                                        ),
+                                                        child: const Text(
+                                                          'Pemilik Toko\npemilik@vista.id · pemilik123',
+                                                          textAlign:
+                                                              TextAlign.left,
+                                                          style: TextStyle(
+                                                            fontSize: 11.5,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            height: 1.3,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            const SizedBox(height: 16),
                                             const Row(
                                               children: [
                                                 Expanded(

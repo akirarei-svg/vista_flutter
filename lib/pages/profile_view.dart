@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import '../data/vista_app_state.dart';
 import '../theme/vista_theme.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
 import 'edit_profile_page.dart';
+import 'renter_account_pages.dart';
 
 class UserProfileData {
   const UserProfileData({
@@ -41,13 +43,9 @@ class ProfileView extends StatelessWidget {
   final VoidCallback onOpenRentals;
   final VoidCallback onLogout;
 
-  void _showToast(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
-      ),
+  void _pushPage(BuildContext context, Widget page) {
+    Navigator.of(context).push(
+      VistaPageRoute<void>(builder: (_) => page),
     );
   }
 
@@ -67,10 +65,7 @@ class ProfileView extends StatelessWidget {
     final menuItems = <({String title, VoidCallback onTap})>[
       (
         title: 'Verifikasi KYC (1x Semua Toko)',
-        onTap: () => _showToast(
-          context,
-          'Status KYC: Terverifikasi untuk semua studio mitra.',
-        ),
+        onTap: () => _pushPage(context, const KycPage()),
       ),
       (
         title: 'Edit Profil Pengguna',
@@ -82,23 +77,27 @@ class ProfileView extends StatelessWidget {
       ),
       (
         title: 'Wishlist & Tulis Ulasan',
-        onTap: () => _showToast(context, 'Wishlist & ulasan gear dibuka.'),
+        onTap: () => _pushPage(context, const WishlistReviewPage()),
       ),
       (
         title: 'Pusat Notifikasi',
-        onTap: () => _showToast(context, 'Semua notifikasi sudah dibaca.'),
+        onTap: () => _pushPage(context, const NotificationsPage()),
       ),
       (
         title: 'Lokasi Pickup Tersimpan',
-        onTap: () => _showToast(context, 'Lokasi utama: ${profile.city}.'),
+        onTap: () => _pushPage(context, const SavedPickupPage()),
       ),
       (
         title: 'Pengaturan Akun',
-        onTap: () => _showToast(context, 'Pengaturan akun dibuka.'),
+        onTap: () => _pushPage(context, const AccountSettingsPage()),
       ),
     ];
 
-    return SingleChildScrollView(
+    return ListenableBuilder(
+      listenable: VistaAppState.instance,
+      builder: (context, _) {
+        final kycStatus = VistaAppState.instance.kycStatus;
+        return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 32),
       child: Center(
         child: ConstrainedBox(
@@ -156,7 +155,7 @@ class ProfileView extends StatelessWidget {
                           style: VistaTextStyles.caption,
                         ),
                         const SizedBox(height: 7),
-                        const VistaStatusBadge(label: 'KYC Terverifikasi'),
+                        VistaStatusBadge(label: 'KYC $kycStatus'),
                       ],
                     ),
                   ),
@@ -218,6 +217,8 @@ class ProfileView extends StatelessWidget {
           ),
         ),
       ),
+    );
+      },
     );
   }
 }
