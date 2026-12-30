@@ -822,13 +822,7 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
                         const SizedBox(height: 6),
                         Text(
                           VistaAppState.formatRupiah(_state.ownerNetBalance),
-                          style: const TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.6,
-                            color: VistaColors.inkPrimary,
-                            fontFeatures: VistaTextStyles.tabular,
-                          ),
+                          style: VistaTextStyles.heroMetric,
                         ),
                         const SizedBox(height: 6),
                         const Text(
@@ -1030,13 +1024,7 @@ class OwnerTransactionsPage extends StatelessWidget {
                             VistaAppState.formatRupiah(
                               state.ownerMonthlyRevenue,
                             ),
-                            style: const TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.6,
-                              color: VistaColors.inkPrimary,
-                              fontFeatures: VistaTextStyles.tabular,
-                            ),
+                            style: VistaTextStyles.heroMetric,
                           ),
                         ),
                         const SizedBox(height: 16),

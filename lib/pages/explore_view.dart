@@ -193,7 +193,7 @@ class _ExploreViewState extends State<ExploreView> {
 
     return SingleChildScrollView(
       key: const ValueKey<String>('explore_list'),
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -506,6 +506,10 @@ class _ExploreViewState extends State<ExploreView> {
                       children: [
                         Expanded(
                           child: ElevatedButton(
+                            style: VistaTheme.compactElevated(
+                              minWidth: 0,
+                              height: 42,
+                            ),
                             onPressed: () => _openStoreProfile(selected),
                             child: const Text('LIHAT TOKO'),
                           ),
@@ -513,6 +517,10 @@ class _ExploreViewState extends State<ExploreView> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: OutlinedButton(
+                            style: VistaTheme.compactOutlined(
+                              minWidth: 0,
+                              height: 42,
+                            ),
                             onPressed: () => _showToast(
                               'Membuka rute ke ${selected.name} (${selected.streetAddress}).',
                             ),
@@ -601,9 +609,10 @@ class _MinimalStudioCard extends StatelessWidget {
               const SizedBox(width: 12),
               ElevatedButton(
                 onPressed: onOpenStore,
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(78, 48),
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                style: VistaTheme.compactElevated(
+                  minWidth: 74,
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                 ),
                 child: const Text('TOKO'),
               ),

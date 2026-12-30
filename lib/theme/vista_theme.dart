@@ -34,46 +34,55 @@ abstract final class VistaTextStyles {
   ];
 
   static const TextStyle wordmark = TextStyle(
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: FontWeight.w800,
-    letterSpacing: 3.6,
+    letterSpacing: 3.4,
     color: VistaColors.inkPrimary,
     height: 1.1,
   );
 
   static const TextStyle displayTitle = TextStyle(
-    fontSize: 26,
+    fontSize: 23,
     fontWeight: FontWeight.w800,
-    letterSpacing: -0.5,
+    letterSpacing: -0.45,
     color: VistaColors.inkPrimary,
     height: 1.2,
   );
 
   static const TextStyle pageTitle = TextStyle(
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: FontWeight.w800,
-    letterSpacing: -0.4,
+    letterSpacing: -0.35,
     color: VistaColors.inkPrimary,
     height: 1.22,
   );
 
+  static const TextStyle heroMetric = TextStyle(
+    fontSize: 28,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.6,
+    color: VistaColors.inkPrimary,
+    fontFeatures: tabular,
+    height: 1.15,
+  );
+
   static const TextStyle sectionTitle = TextStyle(
-    fontSize: 16,
+    fontSize: 15.5,
     fontWeight: FontWeight.w800,
     letterSpacing: -0.2,
     color: VistaColors.inkPrimary,
-    height: 1.3,
+    height: 1.28,
   );
 
   static const TextStyle cardTitle = TextStyle(
-    fontSize: 15,
+    fontSize: 13.5,
     fontWeight: FontWeight.w700,
     color: VistaColors.inkPrimary,
     height: 1.3,
   );
 
   static const TextStyle price = TextStyle(
-    fontSize: 15,
+    fontSize: 13.5,
     fontWeight: FontWeight.w800,
     color: VistaColors.accentTeal,
     fontFeatures: tabular,
@@ -81,29 +90,29 @@ abstract final class VistaTextStyles {
   );
 
   static const TextStyle body = TextStyle(
-    fontSize: 13.5,
+    fontSize: 12.5,
     fontWeight: FontWeight.w400,
     color: VistaColors.inkSecondary,
-    height: 1.5,
+    height: 1.48,
   );
 
   static const TextStyle label = TextStyle(
-    fontSize: 12.5,
-    fontWeight: FontWeight.w700,
+    fontSize: 11.5,
+    fontWeight: FontWeight.w600,
     color: VistaColors.inkPrimary,
     height: 1.3,
   );
 
   static const TextStyle caption = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.w500,
+    fontSize: 11.5,
+    fontWeight: FontWeight.w400,
     color: VistaColors.inkSecondary,
     fontFeatures: tabular,
     height: 1.35,
   );
 
   static const TextStyle link = TextStyle(
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: FontWeight.w700,
     color: VistaColors.accentTeal,
     height: 1.3,
@@ -111,6 +120,57 @@ abstract final class VistaTextStyles {
 }
 
 abstract final class VistaTheme {
+  /// Compact visual button (38px tall visually, padded to 48dp hit target for WCAG).
+  static ButtonStyle compactElevated({
+    Color backgroundColor = VistaColors.dark,
+    Color foregroundColor = VistaColors.inkOnDark,
+    double minWidth = 72,
+    double height = 38,
+    EdgeInsetsGeometry padding = const EdgeInsets.symmetric(horizontal: 14),
+    double letterSpacing = 0.9,
+  }) {
+    return ElevatedButton.styleFrom(
+      backgroundColor: backgroundColor,
+      foregroundColor: foregroundColor,
+      elevation: 0,
+      minimumSize: Size(minWidth, height),
+      padding: padding,
+      tapTargetSize: MaterialTapTargetSize.padded,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+      textStyle: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w800,
+        letterSpacing: letterSpacing,
+      ),
+    );
+  }
+
+  /// Compact outlined button (38px tall visually, padded to 48dp hit target for WCAG).
+  static ButtonStyle compactOutlined({
+    double minWidth = 72,
+    double height = 38,
+    EdgeInsetsGeometry padding = const EdgeInsets.symmetric(horizontal: 14),
+  }) {
+    return OutlinedButton.styleFrom(
+      backgroundColor: VistaColors.surface,
+      foregroundColor: VistaColors.inkPrimary,
+      minimumSize: Size(minWidth, height),
+      padding: padding,
+      tapTargetSize: MaterialTapTargetSize.padded,
+      side: const BorderSide(color: VistaColors.borderHairline, width: 1.1),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+      textStyle: const TextStyle(
+        fontSize: 11.5,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.2,
+      ),
+    );
+  }
+
   static ThemeData light() {
     const colorScheme = ColorScheme(
       brightness: Brightness.light,
@@ -136,41 +196,41 @@ abstract final class VistaTheme {
         filled: true,
         fillColor: VistaColors.inputFill,
         hintStyle: const TextStyle(
-          fontSize: 13.5,
+          fontSize: 12.5,
           color: VistaColors.inkMuted,
           fontWeight: FontWeight.w400,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
-          vertical: 15,
+          vertical: 12,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(
             color: VistaColors.dark,
-            width: 1.4,
+            width: 1.3,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(
             color: VistaColors.dangerInk,
-            width: 1.4,
+            width: 1.3,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(
             color: VistaColors.dangerInk,
-            width: 1.6,
+            width: 1.5,
           ),
         ),
       ),
@@ -178,13 +238,14 @@ abstract final class VistaTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: VistaColors.dark,
           foregroundColor: VistaColors.inkOnDark,
-          minimumSize: const Size(double.infinity, 52),
+          minimumSize: const Size(double.infinity, 46),
+          tapTargetSize: MaterialTapTargetSize.padded,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(8),
           ),
           textStyle: const TextStyle(
-            fontSize: 12.5,
+            fontSize: 11.5,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.1,
           ),
@@ -194,15 +255,16 @@ abstract final class VistaTheme {
         style: OutlinedButton.styleFrom(
           backgroundColor: VistaColors.surface,
           foregroundColor: VistaColors.inkPrimary,
-          minimumSize: const Size(double.infinity, 52),
-          side: const BorderSide(color: VistaColors.borderHairline, width: 1.2),
+          minimumSize: const Size(double.infinity, 44),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          side: const BorderSide(color: VistaColors.borderHairline, width: 1.1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(8),
           ),
           textStyle: const TextStyle(
-            fontSize: 12.5,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.6,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.3,
           ),
         ),
       ),
@@ -210,7 +272,7 @@ abstract final class VistaTheme {
         style: TextButton.styleFrom(
           foregroundColor: VistaColors.accentTeal,
           minimumSize: const Size(48, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           textStyle: VistaTextStyles.link,
         ),
       ),

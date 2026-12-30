@@ -272,7 +272,7 @@ class _HomePageState extends State<HomePage> {
     final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+      padding: const EdgeInsets.fromLTRB(24, 10, 24, 28),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -810,9 +810,10 @@ class _MinimalVerifiedStoreRow extends StatelessWidget {
         const SizedBox(width: 10),
         OutlinedButton(
           onPressed: onTap,
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(74, 48),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+          style: VistaTheme.compactOutlined(
+            minWidth: 68,
+            height: 36,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
           ),
           child: const Text('LIHAT'),
         ),

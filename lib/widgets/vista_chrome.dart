@@ -44,7 +44,7 @@ class VistaTopBar extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 13.5,
+                      fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: VistaColors.inkSecondary,
                     ),
@@ -103,20 +103,20 @@ class VistaUnderlineTabBar extends StatelessWidget {
                     minHeight: 48,
                     minWidth: 48,
                   ),
-                  margin: EdgeInsets.only(right: index < tabs.length - 1 ? 18 : 0),
+                  margin: EdgeInsets.only(right: index < tabs.length - 1 ? 20 : 0),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     border: Border(
                       bottom: BorderSide(
                         color: active ? VistaColors.dark : Colors.transparent,
-                        width: 2.2,
+                        width: 2.0,
                       ),
                     ),
                   ),
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 13.5,
+                      fontSize: 12.5,
                       fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                       color: active
                           ? VistaColors.inkPrimary
@@ -172,7 +172,7 @@ class VistaBottomNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: Row(
             children: List.generate(items.length, (index) {
               final item = items[index];
@@ -187,7 +187,7 @@ class VistaBottomNavBar extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                     onTap: () => onSelected(index),
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 54),
+                      constraints: const BoxConstraints(minHeight: 50),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -196,8 +196,8 @@ class VistaBottomNavBar extends StatelessWidget {
                             duration: const Duration(milliseconds: 180),
                             curve: Curves.easeOutCubic,
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 5,
+                              horizontal: 14,
+                              vertical: 4,
                             ),
                             decoration: BoxDecoration(
                               color: active
@@ -207,19 +207,19 @@ class VistaBottomNavBar extends StatelessWidget {
                             ),
                             child: Icon(
                               item.icon,
-                              size: 21,
+                              size: 20,
                               color: active
                                   ? VistaColors.accentTeal
                                   : VistaColors.inkSecondary,
                             ),
                           ),
-                          const SizedBox(height: 3),
+                          const SizedBox(height: 2),
                           Text(
                             item.label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 10.5,
                               fontWeight:
                                   active ? FontWeight.w700 : FontWeight.w500,
                               color: active
@@ -305,7 +305,7 @@ class VistaStatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(6),
@@ -315,7 +315,7 @@ class VistaStatusBadge extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 10,
           fontWeight: FontWeight.w700,
           color: textColor,
         ),

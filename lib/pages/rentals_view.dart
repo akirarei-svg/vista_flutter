@@ -510,12 +510,13 @@ class _RentalOrderSection extends StatelessWidget {
               child: VistaPressable(
                 child: ElevatedButton(
                   key: Key('rental_primary_${order.id}'),
-                  style: ElevatedButton.styleFrom(
+                  style: VistaTheme.compactElevated(
                     backgroundColor: order.primaryIsTeal
                         ? VistaColors.accentTeal
                         : VistaColors.dark,
                     foregroundColor: VistaColors.inkOnDark,
-                    minimumSize: const Size(0, 48),
+                    minWidth: 0,
+                    height: 40,
                   ),
                   onPressed: onPrimaryTap,
                   child: Text(order.primaryAction),
@@ -528,8 +529,9 @@ class _RentalOrderSection extends StatelessWidget {
               child: VistaPressable(
                 child: OutlinedButton(
                   key: Key('rental_secondary_${order.id}'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 48),
+                  style: VistaTheme.compactOutlined(
+                    minWidth: 0,
+                    height: 40,
                   ),
                   onPressed: onSecondaryTap,
                   child: Text(order.secondaryAction),

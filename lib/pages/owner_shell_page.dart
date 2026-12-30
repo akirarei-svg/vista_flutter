@@ -231,14 +231,14 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     ];
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header: Studio Name + Verified + SCAN QR
+              // Header: Studio Name + Verified + compact SCAN QR
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -253,7 +253,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                             style: VistaTextStyles.pageTitle,
                           ),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 5),
                         const VistaStatusBadge(
                           label: 'Studio Terverifikasi',
                           backgroundColor: VistaColors.accentTeal,
@@ -262,12 +262,13 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   ElevatedButton(
                     key: const Key('owner_scan_qr_button'),
                     onPressed: () => _openCounterQr(),
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(96, 48),
+                    style: VistaTheme.compactElevated(
+                      minWidth: 86,
+                      height: 36,
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                     ),
                     child: const Text('SCAN QR'),
@@ -275,38 +276,43 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                 ],
               ),
               const SizedBox(height: 18),
-              // Dark Sculptural Revenue Card
+              // Compact Dark Sculptural Revenue Card (1:1 Figcraft 30)
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: VistaColors.dark,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
                   children: [
-                    const Positioned(
-                      right: 12,
-                      top: 12,
-                      child: VistaDotGrid(
-                        width: 72,
-                        height: 72,
-                        step: 14,
-                        dotColor: Color(0x33FFFFFF),
+                    // Deep-teal editorial accent circle on right half
+                    Positioned(
+                      right: -28,
+                      top: -22,
+                      child: ExcludeSemantics(
+                        child: Container(
+                          width: 164,
+                          height: 164,
+                          decoration: const BoxDecoration(
+                            color: Color(0x660B7A75),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.fromLTRB(18, 18, 16, 16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
                             'PENDAPATAN BERSIH · DES 2026',
                             style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.0,
-                              color: Color(0xFFD0D5DD),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.9,
+                              color: Color(0xFFC4CBD4),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -315,34 +321,44 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                               _state.ownerMonthlyRevenue,
                             ),
                             style: const TextStyle(
-                              fontSize: 28,
+                              fontSize: 25,
                               fontWeight: FontWeight.w800,
+                              letterSpacing: -0.5,
                               color: VistaColors.inkOnDark,
                               fontFeatures: VistaTextStyles.tabular,
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          const Text(
-                            '8 Aktif · 42 Unit QR · 64 Order',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              color: Color(0xFFD0D5DD),
-                              fontFeatures: VistaTextStyles.tabular,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          ElevatedButton(
-                            key: const Key('owner_payout_shortcut'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: VistaColors.surface,
-                              foregroundColor: VistaColors.inkPrimary,
-                              minimumSize: const Size(124, 48),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
+                          const SizedBox(height: 12),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              const Expanded(
+                                child: Text(
+                                  '8 Aktif · 42 Unit QR · 64 Order',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    color: Color(0xFFC4CBD4),
+                                    fontFeatures: VistaTextStyles.tabular,
+                                  ),
+                                ),
                               ),
-                            ),
-                            onPressed: _openFinance,
-                            child: const Text('PENCAIRAN'),
+                              const SizedBox(width: 8),
+                              ElevatedButton(
+                                key: const Key('owner_payout_shortcut'),
+                                style: VistaTheme.compactElevated(
+                                  backgroundColor: VistaColors.surface,
+                                  foregroundColor: VistaColors.inkPrimary,
+                                  minWidth: 96,
+                                  height: 34,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                  ),
+                                  letterSpacing: 0.7,
+                                ),
+                                onPressed: _openFinance,
+                                child: const Text('PENCAIRAN'),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -350,7 +366,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                   ],
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               // Open 7-day trend bar chart directly on white canvas (matches Figcraft 30)
               const Row(
                 children: [
@@ -363,17 +379,17 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                   Text(
                     'Puncak Sab 9,4jt',
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w600,
                       color: VistaColors.accentTeal,
                       fontFeatures: VistaTextStyles.tabular,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               SizedBox(
-                height: 122,
+                height: 116,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -384,7 +400,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                           children: [
                             Container(
                               width: 24,
-                              height: bar.height,
+                              height: bar.height * 0.92,
                               decoration: BoxDecoration(
                                 color: bar.peak
                                     ? VistaColors.accentTeal
@@ -394,14 +410,14 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                                 borderRadius: BorderRadius.circular(5),
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 7),
                             Text(
                               bar.day,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 10.5,
                                 fontWeight: bar.active
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
                                 color: bar.active
                                     ? VistaColors.inkPrimary
                                     : VistaColors.inkMuted,
@@ -413,9 +429,9 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              const Divider(height: 1, color: VistaColors.borderHairline),
               const SizedBox(height: 18),
+              const Divider(height: 1, color: VistaColors.borderHairline),
+              const SizedBox(height: 20),
               Row(
                 children: [
                   Expanded(
@@ -437,7 +453,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               const SizedBox(height: 14),
               for (var i = 0; i < queue.length; i++) ...[
                 if (i > 0)
-                  const Divider(height: 26, color: VistaColors.borderHairline),
+                  const Divider(height: 24, color: VistaColors.borderHairline),
                 _OwnerQueueCard(
                   order: queue[i],
                   isSecondaryTeal: i == 1,
@@ -476,7 +492,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     }).toList();
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -497,8 +513,9 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                   ElevatedButton(
                     key: const Key('owner_add_equipment_button'),
                     onPressed: () => _openAddEquipment(),
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(104, 48),
+                    style: VistaTheme.compactElevated(
+                      minWidth: 94,
+                      height: 36,
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                     ),
                     child: const Text('+ TAMBAH'),
@@ -557,7 +574,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     ];
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
@@ -579,10 +596,11 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                     onPressed: () => _openCounterQr(
                       initialTab: _ordersTab == 2 ? 1 : 0,
                     ),
-                    style: ElevatedButton.styleFrom(
+                    style: VistaTheme.compactElevated(
                       backgroundColor: VistaColors.accentTeal,
                       foregroundColor: VistaColors.inkOnDark,
-                      minimumSize: const Size(98, 48),
+                      minWidth: 92,
+                      height: 36,
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                     ),
                     child: const Text('SCAN QR'),
@@ -763,6 +781,10 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               Expanded(
                 flex: 12,
                 child: ElevatedButton(
+                  style: VistaTheme.compactElevated(
+                    minWidth: 0,
+                    height: 38,
+                  ),
                   onPressed: () {
                     _state.updateOrderStatus(
                       order.id,
@@ -778,14 +800,12 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               Expanded(
                 flex: 6,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
+                  style: VistaTheme.compactElevated(
                     backgroundColor: VistaColors.dangerBg,
                     foregroundColor: VistaColors.dangerInk,
-                    textStyle: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.2,
-                    ),
+                    minWidth: 0,
+                    height: 38,
+                    letterSpacing: 0.2,
                   ),
                   onPressed: () {
                     _state.updateOrderStatus(order.id, 'rejected', 'Ditolak');
@@ -802,6 +822,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               Expanded(
                 flex: 3,
                 child: ElevatedButton(
+                  style: VistaTheme.compactElevated(minWidth: 0, height: 38),
                   onPressed: () => _openCounterQr(
                     initialTab: 0,
                     orderCode: order.code,
@@ -815,6 +836,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               Expanded(
                 flex: 2,
                 child: OutlinedButton(
+                  style: VistaTheme.compactOutlined(minWidth: 0, height: 38),
                   onPressed: () {
                     _state.updateOrderStatus(
                       order.id,
@@ -829,17 +851,28 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
             ],
           )
         else
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => _openCounterQr(
-                initialTab: 1,
-                orderCode: order.code,
-                orderId: order.id,
-                renterName: order.renterName,
+          Row(
+            children: [
+              Expanded(
+                flex: 12,
+                child: ElevatedButton(
+                  style: VistaTheme.compactElevated(
+                    backgroundColor: VistaColors.accentTeal,
+                    foregroundColor: VistaColors.inkOnDark,
+                    minWidth: 0,
+                    height: 38,
+                  ),
+                  onPressed: () => _openCounterQr(
+                    initialTab: 1,
+                    orderCode: order.code,
+                    orderId: order.id,
+                    renterName: order.renterName,
+                  ),
+                  child: const Text('INSPEKSI QR'),
+                ),
               ),
-              child: const Text('INSPEKSI QR'),
-            ),
+              const Spacer(flex: 6),
+            ],
           ),
       ],
     );
@@ -975,18 +1008,20 @@ class _OwnerQueueCard extends StatelessWidget {
           '${order.renterName} · ${order.paymentSummary}',
           style: VistaTextStyles.caption,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         Row(
           children: [
             Expanded(
               flex: 12,
               child: ElevatedButton(
-                style: isSecondaryTeal
-                    ? ElevatedButton.styleFrom(
-                        backgroundColor: VistaColors.accentTeal,
-                        foregroundColor: VistaColors.inkOnDark,
-                      )
-                    : null,
+                style: VistaTheme.compactElevated(
+                  backgroundColor: isSecondaryTeal
+                      ? VistaColors.accentTeal
+                      : VistaColors.dark,
+                  foregroundColor: VistaColors.inkOnDark,
+                  minWidth: 0,
+                  height: 38,
+                ),
                 onPressed: onPrimary,
                 child: Text(isWaiting ? 'SERAH TERIMA' : 'INSPEKSI QR'),
               ),
@@ -996,20 +1031,19 @@ class _OwnerQueueCard extends StatelessWidget {
               Expanded(
                 flex: 6,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
+                  style: VistaTheme.compactElevated(
                     backgroundColor: VistaColors.dangerBg,
                     foregroundColor: VistaColors.dangerInk,
-                    textStyle: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.2,
-                    ),
+                    minWidth: 0,
+                    height: 38,
+                    letterSpacing: 0.2,
                   ),
                   onPressed: onReject,
                   child: const Text('Tolak'),
                 ),
               ),
-            ],
+            ] else
+              const Spacer(flex: 6),
           ],
         ),
       ],
@@ -1083,11 +1117,12 @@ class _EquipmentListCard extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
               child: OutlinedButton(
+                style: VistaTheme.compactOutlined(minWidth: 0, height: 36),
                 onPressed: onEdit,
                 child: const Text('Ubah Detail'),
               ),
@@ -1095,15 +1130,12 @@ class _EquipmentListCard extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
+                style: VistaTheme.compactElevated(
                   backgroundColor: VistaColors.subtle,
                   foregroundColor: VistaColors.inkPrimary,
-                  elevation: 0,
-                  textStyle: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.1,
-                  ),
+                  minWidth: 0,
+                  height: 36,
+                  letterSpacing: 0.1,
                 ),
                 onPressed: onPrintQr,
                 child: const Text('Cetak Label QR'),
