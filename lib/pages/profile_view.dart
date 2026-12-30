@@ -80,10 +80,6 @@ class ProfileView extends StatelessWidget {
         onTap: () => _pushPage(context, const WishlistReviewPage()),
       ),
       (
-        title: 'Pusat Notifikasi',
-        onTap: () => _pushPage(context, const NotificationsPage()),
-      ),
-      (
         title: 'Lokasi Pickup Tersimpan',
         onTap: () => _pushPage(context, const SavedPickupPage()),
       ),

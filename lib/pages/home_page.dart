@@ -14,6 +14,7 @@ import 'login_page.dart';
 import 'product_detail_page.dart';
 import 'profile_view.dart';
 import 'rentals_view.dart';
+import 'renter_account_pages.dart';
 import 'search_page.dart';
 import 'store_profile_page.dart';
 
@@ -183,6 +184,14 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  void _openNotificationsPage() {
+    Navigator.of(context).push(
+      VistaPageRoute<void>(
+        builder: (_) => const NotificationsPage(),
+      ),
+    );
+  }
+
   void _openProductDetail(GearItem item) {
     Navigator.of(context).push(
       VistaPageRoute<void>(
@@ -279,11 +288,11 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top bar: Circular VISTA logo | Yogyakarta v | Tas (2)
+              // Top bar: Circular VISTA logo | Yogyakarta v | Notifikasi | Tas (2)
               Row(
                 children: [
-                  const VistaBrandHeader(logoSize: 26, fontSize: 15),
-                  const SizedBox(width: 8),
+                  const VistaBrandHeader(logoSize: 24, fontSize: 14),
+                  const SizedBox(width: 4),
                   Expanded(
                     child: Align(
                       alignment: Alignment.center,
@@ -294,7 +303,7 @@ class _HomePageState extends State<HomePage> {
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(minHeight: 48),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -304,16 +313,16 @@ class _HomePageState extends State<HomePage> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 12.5,
                                       fontWeight: FontWeight.w600,
                                       color: VistaColors.inkSecondary,
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 2),
+                                const SizedBox(width: 1),
                                 const Icon(
                                   Icons.arrow_drop_down_rounded,
-                                  size: 18,
+                                  size: 17,
                                   color: VistaColors.inkSecondary,
                                 ),
                               ],
@@ -323,7 +332,63 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 2),
+                  Builder(
+                    builder: (_) {
+                      final unread = _appState.notifications
+                          .where((n) => n.unread)
+                          .length;
+                      return Semantics(
+                        button: true,
+                        label: unread > 0
+                            ? 'Notifikasi, $unread belum dibaca'
+                            : 'Notifikasi',
+                        child: InkWell(
+                          key: const Key('home_notifications_button'),
+                          customBorder: const CircleBorder(),
+                          onTap: _openNotificationsPage,
+                          child: SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: Center(
+                              child: Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Container(
+                                    width: 34,
+                                    height: 34,
+                                    decoration: const BoxDecoration(
+                                      color: VistaColors.subtle,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.notifications_none_rounded,
+                                      size: 18,
+                                      color: VistaColors.inkPrimary,
+                                    ),
+                                  ),
+                                  if (unread > 0)
+                                    Positioned(
+                                      right: 7,
+                                      top: 7,
+                                      child: Container(
+                                        width: 7,
+                                        height: 7,
+                                        decoration: const BoxDecoration(
+                                          color: VistaColors.accentTeal,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(width: 2),
                   Semantics(
                     button: true,
                     label: 'Tas sewa, ${_appState.cartItemCount} item',
@@ -336,8 +401,8 @@ class _HomePageState extends State<HomePage> {
                         child: Center(
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 8,
+                              horizontal: 12,
+                              vertical: 7,
                             ),
                             decoration: const ShapeDecoration(
                               color: VistaColors.subtle,
@@ -346,7 +411,7 @@ class _HomePageState extends State<HomePage> {
                             child: Text(
                               'Tas (${_appState.cartItemCount})',
                               style: const TextStyle(
-                                fontSize: 12.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: VistaColors.inkPrimary,
                                 fontFeatures: VistaTextStyles.tabular,

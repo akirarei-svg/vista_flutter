@@ -192,9 +192,15 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Beranda -> CartPage
+      // Beranda -> NotificationsPage & CartPage
       expect(find.text('Gear siap pakai\nlintas studio.'), findsOneWidget);
       expect(find.text('Sony Alpha 7R V'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('home_notifications_button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Notifikasi'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('vista_back_button')));
+      await tester.pumpAndSettle();
+
       await tester.tap(find.byKey(const Key('home_cart_button')));
       await tester.pumpAndSettle();
       expect(find.text('Keranjang · 1 Toko'), findsOneWidget);
