@@ -159,7 +159,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('owner_scan_qr_button')));
       await tester.pumpAndSettle();
-      expect(find.text('Counter Staf'), findsOneWidget);
+      expect(find.text('Counter Staf QR'), findsOneWidget);
       expect(find.text('Unit Cocok ✓'), findsOneWidget);
     });
 
@@ -336,6 +336,9 @@ void main() {
         ),
         const MaterialApp(home: CartPage()),
         const MaterialApp(home: OwnerCounterQrPage()),
+        const MaterialApp(home: OwnerFinancePage()),
+        const MaterialApp(home: OwnerTransactionsPage()),
+        const MaterialApp(home: OwnerAddEquipmentPage()),
       ];
 
       for (final page in pages) {

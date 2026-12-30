@@ -156,7 +156,7 @@ class VistaBottomNavBar extends StatelessWidget {
   static const List<({String label, IconData icon})> ownerItems = [
     (label: 'Ringkasan', icon: Icons.grid_view_outlined),
     (label: 'Alat', icon: Icons.camera_alt_outlined),
-    (label: 'Pesanan', icon: Icons.receipt_long_outlined),
+    (label: 'Pesanan', icon: Icons.calendar_today_outlined),
     (label: 'Toko', icon: Icons.storefront_outlined),
   ];
 

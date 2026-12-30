@@ -5,7 +5,7 @@ import '../widgets/gear_artwork.dart';
 import '../widgets/vista_chrome.dart';
 import '../widgets/vista_motion.dart';
 
-/// 39 / Counter Staf QR (Handover & Inspeksi Kembali)
+/// 39 / Counter Staf — Handover & Return QR (1:1 Figcraft Minimalism)
 class OwnerCounterQrPage extends StatefulWidget {
   const OwnerCounterQrPage({
     super.key,
@@ -27,13 +27,13 @@ class OwnerCounterQrPage extends StatefulWidget {
 class _OwnerCounterQrPageState extends State<OwnerCounterQrPage> {
   late int _tabIndex;
   String _unitSerial = 'SNY-A7RV-0042';
-  final List<bool> _checks = <bool>[true, true, true, false];
+  final List<bool> _checks = <bool>[true, true, true, true];
 
   static const List<String> _checklistLabels = <String>[
-    'Body & sensor bersih tanpa goresan',
-    'Lensa & autofokus responsif',
-    '2x Baterai NP-FZ100 & charger lengkap',
-    'Kartu memori SD & tas pelindung',
+    'Body Sony A7R V (Grade A · Mulus)',
+    '2x Baterai NP-FZ100 + Charger',
+    'Lensa FE 24-70mm GM II + Hood',
+    'Foto kondisi awal privat (4/4)',
   ];
 
   static const List<String> _alternateSerials = <String>[
@@ -141,26 +141,29 @@ class _OwnerCounterQrPageState extends State<OwnerCounterQrPage> {
   @override
   Widget build(BuildContext context) {
     final isReturn = _tabIndex == 1;
-    final checkedCount = _checks.where((v) => v).length;
 
     return Scaffold(
       backgroundColor: VistaColors.surface,
       body: SafeArea(
+        bottom: false,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: Column(
               children: [
-                const VistaTopBar(
-                  title: 'Counter Staf',
-                  trailing: Padding(
-                    padding: EdgeInsets.only(right: 14),
-                    child: Text(
-                      'QR',
+                VistaTopBar(
+                  title: 'Counter Staf QR',
+                  trailing: TextButton(
+                    onPressed: _openUnitSwapSheet,
+                    style: TextButton.styleFrom(
+                      foregroundColor: VistaColors.accentTeal,
+                      minimumSize: const Size(56, 48),
+                    ),
+                    child: const Text(
+                      'SWAP',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 12.5,
                         fontWeight: FontWeight.w800,
-                        color: VistaColors.accentTeal,
                       ),
                     ),
                   ),
@@ -175,102 +178,105 @@ class _OwnerCounterQrPageState extends State<OwnerCounterQrPage> {
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 18, 24, 28),
+                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Dark QR Scanner Viewfinder Card
+                        // Minimal Horizontal Dark QR Scan Strip (matches Figcraft 39)
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
                             color: VistaColors.dark,
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                          child: Column(
+                          clipBehavior: Clip.antiAlias,
+                          child: Stack(
                             children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: VistaColors.accentTeal,
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                                child: const Text(
-                                  'Unit Cocok ✓',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: VistaColors.inkOnDark,
-                                  ),
+                              const Positioned(
+                                right: 12,
+                                top: 10,
+                                child: VistaDotGrid(
+                                  width: 96,
+                                  height: 76,
+                                  step: 14,
+                                  dotColor: Color(0x44525860),
                                 ),
                               ),
-                              const SizedBox(height: 16),
-                              ExcludeSemantics(
-                                child: SizedBox(
-                                  width: 112,
-                                  height: 112,
-                                  child: CustomPaint(
-                                    painter: _QrScannerFramePainter(),
-                                    child: const Center(
-                                      child: Icon(
-                                        Icons.qr_code_2_rounded,
-                                        size: 62,
-                                        color: VistaColors.inkOnDark,
+                              Padding(
+                                padding: const EdgeInsets.all(18),
+                                child: Row(
+                                  children: [
+                                    ExcludeSemantics(
+                                      child: Container(
+                                        width: 66,
+                                        height: 66,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          border: Border.all(
+                                            color: VistaColors.inkOnDark,
+                                            width: 1.5,
+                                          ),
+                                        ),
+                                        alignment: Alignment.center,
+                                        child: Container(
+                                          width: 50,
+                                          height: 2,
+                                          color: VistaColors.accentTealBright,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                '$_unitSerial · ${widget.orderCode}',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                  color: VistaColors.inkOnDark,
-                                  fontFeatures: VistaTextStyles.tabular,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${widget.renterName} · KYC Valid',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 12.5,
-                                  color: Color(0xFFD0D5DD),
+                                    const SizedBox(width: 16),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          const Text(
+                                            'Unit Cocok ✓',
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w800,
+                                              color: VistaColors.inkOnDark,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            '$_unitSerial · ${widget.orderCode}',
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              color: Color(0xFFD0D5DD),
+                                              fontFeatures:
+                                                  VistaTextStyles.tabular,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            '${widget.renterName} · KYC Valid (KTP)',
+                                            style: const TextStyle(
+                                              fontSize: 11.5,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFF5EEAD4),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 22),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Semantics(
-                                header: true,
-                                child: const Text(
-                                  'Checklist Kondisi',
-                                  style: VistaTextStyles.sectionTitle,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              '$checkedCount/${_checks.length} Dicek',
-                              style: const TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
-                                color: VistaColors.accentTeal,
-                                fontFeatures: VistaTextStyles.tabular,
-                              ),
-                            ),
-                          ],
+                        const SizedBox(height: 24),
+                        Semantics(
+                          header: true,
+                          child: const Text(
+                            'Checklist Kondisi',
+                            style: VistaTextStyles.sectionTitle,
+                          ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         for (var i = 0; i < _checklistLabels.length; i++) ...[
                           MergeSemantics(
                             child: InkWell(
@@ -279,44 +285,51 @@ class _OwnerCounterQrPageState extends State<OwnerCounterQrPage> {
                                   setState(() => _checks[i] = !_checks[i]),
                               child: ConstrainedBox(
                                 constraints:
-                                    const BoxConstraints(minHeight: 48),
-                                child: Row(
-                                  children: [
-                                    Checkbox(
-                                      value: _checks[i],
-                                      semanticLabel: _checklistLabels[i],
-                                      activeColor: VistaColors.accentTeal,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(5),
-                                      ),
-                                      onChanged: (v) => setState(
-                                        () => _checks[i] = v ?? false,
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: ExcludeSemantics(
-                                        child: Text(
-                                          _checklistLabels[i],
-                                          style: const TextStyle(
-                                            fontSize: 13.5,
-                                            fontWeight: FontWeight.w500,
-                                            color: VistaColors.inkPrimary,
+                                    const BoxConstraints(minHeight: 54),
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: ExcludeSemantics(
+                                          child: Text(
+                                            _checklistLabels[i],
+                                            style: const TextStyle(
+                                              fontSize: 13.5,
+                                              fontWeight: FontWeight.w500,
+                                              color: VistaColors.inkPrimary,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(width: 12),
+                                      Checkbox(
+                                        value: _checks[i],
+                                        semanticLabel: _checklistLabels[i],
+                                        activeColor: i == 3
+                                            ? VistaColors.accentTeal
+                                            : VistaColors.dark,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                        ),
+                                        onChanged: (v) => setState(
+                                          () => _checks[i] = v ?? false,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                          if (i < _checklistLabels.length - 1)
-                            const Divider(
-                              height: 1,
-                              color: VistaColors.borderHairline,
-                            ),
+                          const Divider(
+                            height: 1,
+                            color: VistaColors.borderHairline,
+                          ),
                         ],
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 26),
                         VistaPressable(
                           child: SizedBox(
                             width: double.infinity,
@@ -351,42 +364,16 @@ class _OwnerCounterQrPageState extends State<OwnerCounterQrPage> {
           ),
         ),
       ),
+      bottomNavigationBar: VistaBottomNavBar(
+        currentIndex: 2,
+        items: VistaBottomNavBar.ownerItems,
+        onSelected: (_) => Navigator.of(context).pop(),
+      ),
     );
   }
 }
 
-class _QrScannerFramePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = VistaColors.accentTealBright
-      ..strokeWidth = 3
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    const arm = 20.0;
-    final w = size.width;
-    final h = size.height;
-
-    // Top-left
-    canvas.drawLine(const Offset(0, arm), Offset.zero, paint);
-    canvas.drawLine(Offset.zero, const Offset(arm, 0), paint);
-    // Top-right
-    canvas.drawLine(Offset(w - arm, 0), Offset(w, 0), paint);
-    canvas.drawLine(Offset(w, 0), Offset(w, arm), paint);
-    // Bottom-left
-    canvas.drawLine(Offset(0, h - arm), Offset(0, h), paint);
-    canvas.drawLine(Offset(0, h), Offset(arm, h), paint);
-    // Bottom-right
-    canvas.drawLine(Offset(w - arm, h), Offset(w, h), paint);
-    canvas.drawLine(Offset(w, h - arm), Offset(w, h), paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// 32 / Tambah & Ubah Gear Inventaris
+/// 32 / Tambah & Ubah Gear Inventaris (1:1 Figcraft Minimalism)
 class OwnerAddEquipmentPage extends StatefulWidget {
   const OwnerAddEquipmentPage({super.key, this.existing});
 
@@ -399,62 +386,76 @@ class OwnerAddEquipmentPage extends StatefulWidget {
 class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameCtrl;
-  late final TextEditingController _serialCtrl;
   late final TextEditingController _categoryCtrl;
-  late final TextEditingController _rate12Ctrl;
-  late final TextEditingController _rate24Ctrl;
+  late final TextEditingController _ratesCtrl;
   late final TextEditingController _depositCtrl;
-  late final TextEditingController _stockCtrl;
+  late final TextEditingController _serialCtrl;
+  bool _photoSelected = false;
 
   @override
   void initState() {
     super.initState();
     final e = widget.existing;
-    _nameCtrl = TextEditingController(text: e?.name ?? 'Sony FX3 Cinema Line');
-    _serialCtrl = TextEditingController(text: e?.serialPrefix ?? 'SNY-FX3');
+    _nameCtrl = TextEditingController(text: e?.name ?? 'Sony Alpha 7R V');
     _categoryCtrl = TextEditingController(
-      text: e?.mountAndCategory ?? 'Sony E-Mount · Cinema',
+      text: e?.mountAndCategory ?? 'Sony E-Mount · Mirrorless',
     );
-    _rate12Ctrl = TextEditingController(text: '${e?.rate12h ?? 360000}');
-    _rate24Ctrl = TextEditingController(text: '${e?.rate24h ?? 580000}');
-    _depositCtrl = TextEditingController(text: '${e?.deposit ?? 2500000}');
-    _stockCtrl = TextEditingController(text: '${e?.totalUnits ?? 2}');
+    final r12 = VistaAppState.formatRupiah(e?.rate12h ?? 275000);
+    final r24 = VistaAppState.formatRupiah(e?.rate24h ?? 450000);
+    _ratesCtrl = TextEditingController(text: '$r12  /  $r24');
+    _depositCtrl = TextEditingController(
+      text: VistaAppState.formatRupiah(e?.deposit ?? 2000000),
+    );
+    _serialCtrl = TextEditingController(
+      text: e != null
+          ? '${e.serialPrefix}-0043 (Buffer 2 jam)'
+          : 'SNY-A7RV-0043 (Buffer 2 jam)',
+    );
   }
 
   @override
   void dispose() {
     _nameCtrl.dispose();
-    _serialCtrl.dispose();
     _categoryCtrl.dispose();
-    _rate12Ctrl.dispose();
-    _rate24Ctrl.dispose();
+    _ratesCtrl.dispose();
     _depositCtrl.dispose();
-    _stockCtrl.dispose();
+    _serialCtrl.dispose();
     super.dispose();
+  }
+
+  int _parseAmount(String text, int fallback) {
+    final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
+    return int.tryParse(digits) ?? fallback;
   }
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
-    final total = int.tryParse(_stockCtrl.text.trim()) ?? 1;
+    final parts = _ratesCtrl.text.split('/');
+    final rate12 = _parseAmount(parts.first, 275000);
+    final rate24 = parts.length > 1 ? _parseAmount(parts[1], 450000) : 450000;
+    final deposit = _parseAmount(_depositCtrl.text, 2000000);
+    final rawSerial = _serialCtrl.text.trim().split(' ').first;
+    final prefix = rawSerial.contains('-00')
+        ? rawSerial.substring(0, rawSerial.lastIndexOf('-'))
+        : rawSerial;
+
     final unit = StudioEquipmentUnit(
       id: widget.existing?.id ??
           'eq-${DateTime.now().millisecondsSinceEpoch}',
       name: _nameCtrl.text.trim(),
-      serialPrefix: _serialCtrl.text.trim().toUpperCase(),
+      serialPrefix: prefix.isEmpty ? 'SNY-GEAR' : prefix.toUpperCase(),
       mountAndCategory: _categoryCtrl.text.trim(),
-      rate12h: int.tryParse(_rate12Ctrl.text.trim()) ?? 200000,
-      rate24h: int.tryParse(_rate24Ctrl.text.trim()) ?? 350000,
-      deposit: int.tryParse(_depositCtrl.text.trim()) ?? 1000000,
-      availableUnits: widget.existing != null
-          ? widget.existing!.availableUnits.clamp(0, total)
-          : total,
-      totalUnits: total,
-      artwork: widget.existing?.artwork ?? GearArtworkType.cinemaCamera,
+      rate12h: rate12,
+      rate24h: rate24,
+      deposit: deposit,
+      availableUnits: widget.existing?.availableUnits ?? 2,
+      totalUnits: widget.existing?.totalUnits ?? 2,
+      artwork: widget.existing?.artwork ?? GearArtworkType.mirrorlessCamera,
     );
     VistaAppState.instance.addStudioEquipment(unit);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${unit.name} tersimpan ke inventaris studio.'),
+        content: Text('${unit.name} diterbitkan ke katalog studio.'),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -463,7 +464,6 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
 
   @override
   Widget build(BuildContext context) {
-    final isEdit = widget.existing != null;
     return Scaffold(
       backgroundColor: VistaColors.surface,
       body: SafeArea(
@@ -472,16 +472,10 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
             constraints: const BoxConstraints(maxWidth: 520),
             child: Column(
               children: [
-                VistaTopBar(
-                  title: isEdit ? 'Ubah Gear' : 'Tambah Gear',
-                  trailing: TextButton(
-                    onPressed: _save,
-                    child: const Text('Simpan'),
-                  ),
-                ),
+                const VistaTopBar(title: 'Tambah Gear'),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 10, 24, 28),
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
                     child: Form(
                       key: _formKey,
                       child: Column(
@@ -489,23 +483,67 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
                         children: [
                           Semantics(
                             header: true,
-                            child: Text(
-                              isEdit
-                                  ? 'Perbarui detail alat.'
-                                  : 'Daftarkan gear baru.',
-                              style: VistaTextStyles.pageTitle,
+                            child: const Text(
+                              'Detail Peralatan.',
+                              style: VistaTextStyles.displayTitle,
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          const Text(
-                            'Label QR unik otomatis dibuat berdasarkan prefix serial.',
-                            style: VistaTextStyles.body,
+                          const SizedBox(height: 16),
+                          // Photo Upload Stage matching Figcraft 32
+                          Semantics(
+                            button: true,
+                            label: 'Unggah Foto Produk Studio Stage',
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(12),
+                              onTap: () => setState(
+                                () => _photoSelected = !_photoSelected,
+                              ),
+                              child: Container(
+                                width: double.infinity,
+                                height: 96,
+                                decoration: BoxDecoration(
+                                  color: VistaColors.subtle,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                alignment: Alignment.center,
+                                child: _photoSelected
+                                    ? Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          GearArtwork(
+                                            type: widget.existing?.artwork ??
+                                                GearArtworkType
+                                                    .mirrorlessCamera,
+                                            size: 62,
+                                          ),
+                                          const SizedBox(width: 12),
+                                          const Text(
+                                            'Foto Studio Stage Siap ✓',
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                              color: VistaColors.accentTeal,
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                    : const Text(
+                                        '+ Unggah Foto Produk (Studio Stage)',
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
+                                          color: VistaColors.accentTeal,
+                                        ),
+                                      ),
+                              ),
+                            ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 18),
                           _LabeledField(
-                            label: 'Nama Peralatan',
+                            label: 'Nama Produk',
                             controller: _nameCtrl,
-                            hint: 'Contoh: Sony FX3 Cinema Line',
+                            hint: 'Sony Alpha 7R V',
                           ),
                           _LabeledField(
                             label: 'Mount & Kategori',
@@ -513,64 +551,28 @@ class _OwnerAddEquipmentPageState extends State<OwnerAddEquipmentPage> {
                             hint: 'Sony E-Mount · Mirrorless',
                           ),
                           _LabeledField(
-                            label: 'Prefix Serial QR',
+                            label: 'Tarif 12 Jam / 24 Jam',
+                            controller: _ratesCtrl,
+                            hint: 'Rp 275.000  /  Rp 450.000',
+                          ),
+                          _LabeledField(
+                            label: 'Deposit Keamanan',
+                            controller: _depositCtrl,
+                            hint: 'Rp 2.000.000',
+                          ),
+                          _LabeledField(
+                            label: 'Serial QR Unit',
                             controller: _serialCtrl,
-                            hint: 'SNY-FX3',
+                            hint: 'SNY-A7RV-0043 (Buffer 2 jam)',
                           ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _LabeledField(
-                                  label: 'Tarif 12 Jam (Rp)',
-                                  controller: _rate12Ctrl,
-                                  hint: '275000',
-                                  keyboardType: TextInputType.number,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _LabeledField(
-                                  label: 'Tarif 24 Jam (Rp)',
-                                  controller: _rate24Ctrl,
-                                  hint: '450000',
-                                  keyboardType: TextInputType.number,
-                                ),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _LabeledField(
-                                  label: 'Deposit Escrow (Rp)',
-                                  controller: _depositCtrl,
-                                  hint: '2000000',
-                                  keyboardType: TextInputType.number,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _LabeledField(
-                                  label: 'Total Unit',
-                                  controller: _stockCtrl,
-                                  hint: '2',
-                                  keyboardType: TextInputType.number,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 18),
                           VistaPressable(
                             child: SizedBox(
                               width: double.infinity,
                               child: ElevatedButton(
                                 key: const Key('owner_save_gear_button'),
                                 onPressed: _save,
-                                child: Text(
-                                  isEdit
-                                      ? 'SIMPAN PERUBAHAN'
-                                      : 'SIMPAN KE INVENTARIS',
-                                ),
+                                child: const Text('TERBITKAN KE KATALOG'),
                               ),
                             ),
                           ),
@@ -593,13 +595,11 @@ class _LabeledField extends StatelessWidget {
     required this.label,
     required this.controller,
     required this.hint,
-    this.keyboardType,
   });
 
   final String label;
   final TextEditingController controller;
   final String hint;
-  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
@@ -612,7 +612,11 @@ class _LabeledField extends StatelessWidget {
           const SizedBox(height: 6),
           TextFormField(
             controller: controller,
-            keyboardType: keyboardType,
+            style: const TextStyle(
+              fontSize: 13.5,
+              color: VistaColors.inkSecondary,
+              fontFeatures: VistaTextStyles.tabular,
+            ),
             decoration: InputDecoration(hintText: hint),
             validator: (v) =>
                 (v?.trim().isEmpty ?? true) ? '$label wajib diisi' : null,
@@ -623,7 +627,7 @@ class _LabeledField extends StatelessWidget {
   }
 }
 
-/// 40 / Owner · Keuangan, Pencairan & Staf Counter
+/// 40 / Owner — Pencairan, Staf & Kebijakan (1:1 Figcraft Minimalism)
 class OwnerFinancePage extends StatefulWidget {
   const OwnerFinancePage({super.key});
 
@@ -683,7 +687,7 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Ajukan Pencairan ke BCA ••4821',
+                  'Ajukan Pencairan ke BCA •••• 4821',
                   style: VistaTextStyles.sectionTitle,
                 ),
                 const SizedBox(height: 6),
@@ -784,87 +788,75 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
     return Scaffold(
       backgroundColor: VistaColors.surface,
       body: SafeArea(
+        bottom: false,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: Column(
               children: [
-                VistaTopBar(
-                  title: 'Keuangan & Staf',
-                  trailing: TextButton(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        VistaPageRoute<void>(
-                          builder: (_) => const OwnerTransactionsPage(),
-                        ),
-                      );
-                    },
-                    child: const Text('Riwayat'),
+                const VistaTopBar(
+                  title: 'Owner · Keuangan',
+                  trailing: Padding(
+                    padding: EdgeInsets.only(right: 12),
+                    child: Text(
+                      'Komisi 8%',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: VistaColors.accentTeal,
+                      ),
+                    ),
                   ),
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
+                    padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Dark balance card
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: VistaColors.dark,
-                            borderRadius: BorderRadius.circular(18),
+                        // Pure White Editorial Balance Header (matches Figcraft 40)
+                        const Text(
+                          'Saldo Bersih Siap Cair',
+                          style: VistaTextStyles.caption,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          VistaAppState.formatRupiah(_state.ownerNetBalance),
+                          style: const TextStyle(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.6,
+                            color: VistaColors.inkPrimary,
+                            fontFeatures: VistaTextStyles.tabular,
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'SALDO BERSIH SIAP CAIR',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.0,
-                                  color: Color(0xFFD0D5DD),
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                VistaAppState.formatRupiah(
-                                  _state.ownerNetBalance,
-                                ),
-                                style: const TextStyle(
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w800,
-                                  color: VistaColors.inkOnDark,
-                                  fontFeatures: VistaTextStyles.tabular,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                'Rekening: BCA •••• 4821 · a.n. ${_state.studioName}',
-                                style: const TextStyle(
-                                  fontSize: 12.5,
-                                  color: Color(0xFFD0D5DD),
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              SizedBox(
-                                width: double.infinity,
-                                child: ElevatedButton(
-                                  key: const Key('owner_request_payout_button'),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: VistaColors.surface,
-                                    foregroundColor: VistaColors.inkPrimary,
-                                  ),
-                                  onPressed: _openPayoutSheet,
-                                  child: const Text('AJUKAN PENCAIRAN'),
-                                ),
-                              ),
-                            ],
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'BCA •••• 4821 · Terenkripsi AES-256',
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: VistaColors.accentTeal,
+                            fontFeatures: VistaTextStyles.tabular,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        VistaPressable(
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              key: const Key('owner_request_payout_button'),
+                              onPressed: _openPayoutSheet,
+                              child: const Text('AJUKAN PENCAIRAN'),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 24),
+                        const Divider(
+                          height: 1,
+                          color: VistaColors.borderHairline,
+                        ),
+                        const SizedBox(height: 18),
                         Row(
                           children: [
                             Expanded(
@@ -882,32 +874,11 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
                             ),
                           ],
                         ),
-                        const Divider(
-                          height: 1,
-                          color: VistaColors.borderHairline,
-                        ),
                         for (final staff in _state.staffMembers) ...[
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             child: Row(
                               children: [
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: const BoxDecoration(
-                                    color: VistaColors.subtle,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    staff.name.substring(0, 1).toUpperCase(),
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      color: VistaColors.inkPrimary,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -917,6 +888,7 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
                                         staff.name,
                                         style: VistaTextStyles.cardTitle,
                                       ),
+                                      const SizedBox(height: 2),
                                       Text(
                                         staff.roleDesc,
                                         style: VistaTextStyles.caption,
@@ -924,7 +896,7 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
                                     ],
                                   ),
                                 ),
-                                const VistaStatusBadge(label: 'Aktif'),
+                                const VistaStatusBadge(label: 'Tersedia'),
                               ],
                             ),
                           ),
@@ -933,7 +905,7 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
                             color: VistaColors.borderHairline,
                           ),
                         ],
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 24),
                         Semantics(
                           header: true,
                           child: const Text(
@@ -941,18 +913,22 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
                             style: VistaTextStyles.sectionTitle,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 8),
                         const _PolicyRow(
-                          label: 'Komisi Platform VISTA',
-                          value: '8% per transaksi',
+                          label: 'Denda Telat',
+                          value: 'Rp 50rb / jam',
                         ),
                         const _PolicyRow(
-                          label: 'Auto-Lock Slot Bayar',
-                          value: '15 Menit (Anti Bentrok)',
+                          label: 'Batal >24j / <24j',
+                          value: '100% / 50%',
                         ),
                         const _PolicyRow(
-                          label: 'Escrow Deposit',
-                          value: 'Otomatis lepas pasca inspeksi',
+                          label: 'Batas No-Show',
+                          value: '2 jam',
+                        ),
+                        _PolicyRow(
+                          label: 'WhatsApp',
+                          value: _state.studioWhatsapp.replaceAll(' ', '-').replaceFirst('+62-', '+62 '),
                         ),
                       ],
                     ),
@@ -962,6 +938,11 @@ class _OwnerFinancePageState extends State<OwnerFinancePage> {
             ),
           ),
         ),
+      ),
+      bottomNavigationBar: VistaBottomNavBar(
+        currentIndex: 3,
+        items: VistaBottomNavBar.ownerItems,
+        onSelected: (_) => Navigator.of(context).pop(),
       ),
     );
   }
@@ -992,6 +973,7 @@ class _PolicyRow extends StatelessWidget {
               fontSize: 13,
               fontWeight: FontWeight.w700,
               color: VistaColors.inkPrimary,
+              fontFeatures: VistaTextStyles.tabular,
             ),
           ),
         ],
@@ -1000,26 +982,14 @@ class _PolicyRow extends StatelessWidget {
   }
 }
 
-/// 35 / Transaksi & Ledger Pendapatan Owner
-class OwnerTransactionsPage extends StatefulWidget {
+/// 35 / Transaksi & Ledger Pendapatan Owner (1:1 Figcraft Minimalism)
+class OwnerTransactionsPage extends StatelessWidget {
   const OwnerTransactionsPage({super.key});
 
   @override
-  State<OwnerTransactionsPage> createState() => _OwnerTransactionsPageState();
-}
-
-class _OwnerTransactionsPageState extends State<OwnerTransactionsPage> {
-  final VistaAppState _state = VistaAppState.instance;
-  int _tabIndex = 0;
-
-  @override
   Widget build(BuildContext context) {
-    final all = _state.ownerTransactions;
-    final filtered = all.where((t) {
-      if (_tabIndex == 1) return t.isPositive;
-      if (_tabIndex == 2) return !t.isPositive;
-      return true;
-    }).toList();
+    final state = VistaAppState.instance;
+    final txs = state.ownerTransactions;
 
     return Scaffold(
       backgroundColor: VistaColors.surface,
@@ -1045,39 +1015,40 @@ class _OwnerTransactionsPageState extends State<OwnerTransactionsPage> {
                 ),
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(24, 10, 24, 28),
+                    padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Semantics(
-                          header: true,
-                          child: const Text(
-                            'Pendapatan Bulan Ini.',
-                            style: VistaTextStyles.pageTitle,
-                          ),
+                        const Text(
+                          'Pendapatan Bulan Ini',
+                          style: VistaTextStyles.caption,
                         ),
                         const SizedBox(height: 6),
-                        Text(
-                          VistaAppState.formatRupiah(
-                            _state.ownerMonthlyRevenue,
-                          ),
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800,
-                            color: VistaColors.accentTeal,
-                            fontFeatures: VistaTextStyles.tabular,
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            VistaAppState.formatRupiah(
+                              state.ownerMonthlyRevenue,
+                            ),
+                            style: const TextStyle(
+                              fontSize: 32,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.6,
+                              color: VistaColors.inkPrimary,
+                              fontFeatures: VistaTextStyles.tabular,
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        VistaUnderlineTabBar(
-                          tabs: const ['Semua', 'Masuk', 'Keluar'],
-                          selectedIndex: _tabIndex,
-                          onSelected: (i) => setState(() => _tabIndex = i),
+                        const SizedBox(height: 16),
+                        const Divider(
+                          height: 1.2,
+                          thickness: 1.2,
+                          color: VistaColors.dark,
                         ),
-                        const SizedBox(height: 8),
-                        for (final tx in filtered) ...[
+                        const SizedBox(height: 4),
+                        for (final tx in txs) ...[
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            padding: const EdgeInsets.symmetric(vertical: 16),
                             child: Row(
                               children: [
                                 Expanded(
@@ -1089,7 +1060,7 @@ class _OwnerTransactionsPageState extends State<OwnerTransactionsPage> {
                                         tx.title,
                                         style: VistaTextStyles.cardTitle,
                                       ),
-                                      const SizedBox(height: 2),
+                                      const SizedBox(height: 3),
                                       Text(
                                         tx.subtitle,
                                         style: VistaTextStyles.caption,
@@ -1105,7 +1076,9 @@ class _OwnerTransactionsPageState extends State<OwnerTransactionsPage> {
                                     fontWeight: FontWeight.w800,
                                     color: tx.isPositive
                                         ? VistaColors.accentTeal
-                                        : VistaColors.inkPrimary,
+                                        : (tx.title.startsWith('Komisi')
+                                            ? VistaColors.inkSecondary
+                                            : VistaColors.inkPrimary),
                                     fontFeatures: VistaTextStyles.tabular,
                                   ),
                                 ),

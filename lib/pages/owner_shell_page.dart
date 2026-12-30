@@ -7,7 +7,7 @@ import '../widgets/vista_motion.dart';
 import 'login_page.dart';
 import 'owner_subpages.dart';
 
-/// Portal Pemilik Toko (Screens 30–35, 39, 40)
+/// Portal Pemilik Toko (Screens 30–35, 39, 40 — 1:1 Figcraft Minimalism)
 class OwnerShellPage extends StatefulWidget {
   const OwnerShellPage({
     super.key,
@@ -36,7 +36,10 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
   late final TextEditingController _studioAddressCtrl;
   late final TextEditingController _studioHoursCtrl;
   late final TextEditingController _studioWaCtrl;
-  final TextEditingController _inspectionNoteCtrl = TextEditingController();
+  final TextEditingController _inspectionNoteCtrl = TextEditingController(
+    text:
+        'Elemen depan bersih, lens hood & tutup lengkap, kontak mount normal. Foto kondisi diunggah privat.',
+  );
 
   @override
   void initState() {
@@ -67,7 +70,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     int initialTab = 0,
     String orderCode = '#VST-2409',
     String orderId = 'ord-2409',
-    String renterName = 'Nadia P.',
+    String renterName = 'Raka Pratama',
   }) {
     Navigator.of(context).push(
       VistaPageRoute<void>(
@@ -210,17 +213,21 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
   // 30 / Owner Dashboard (Ringkasan)
   Widget _buildDashboardTab() {
     final queue = _state.ownerOrders
-        .where((o) => o.status == 'waiting' || o.status == 'return' || o.status == 'active')
+        .where((o) =>
+            o.status == 'waiting' ||
+            o.status == 'active' ||
+            o.status == 'return')
+        .take(2)
         .toList();
 
-    const chartData = <({String day, double ratio, bool peak})>[
-      (day: 'Sen', ratio: 0.42, peak: false),
-      (day: 'Sel', ratio: 0.54, peak: false),
-      (day: 'Rab', ratio: 0.48, peak: false),
-      (day: 'Kam', ratio: 0.68, peak: false),
-      (day: 'Jum', ratio: 0.80, peak: false),
-      (day: 'Sab', ratio: 1.00, peak: true),
-      (day: 'Min', ratio: 0.72, peak: false),
+    const chartData = <({String day, double height, bool active, bool peak})>[
+      (day: 'Sen', height: 38, active: false, peak: false),
+      (day: 'Sel', height: 52, active: false, peak: false),
+      (day: 'Rab', height: 44, active: false, peak: false),
+      (day: 'Kam', height: 70, active: true, peak: false),
+      (day: 'Jum', height: 82, active: true, peak: false),
+      (day: 'Sab', height: 94, active: true, peak: true),
+      (day: 'Min', height: 74, active: true, peak: false),
     ];
 
     return SingleChildScrollView(
@@ -231,7 +238,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top header: Studio Name + Verified + SCAN QR
+              // Header: Studio Name + Verified + SCAN QR
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -324,105 +331,19 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                             ),
                           ),
                           const SizedBox(height: 16),
-                          Wrap(
-                            spacing: 10,
-                            runSpacing: 8,
-                            children: [
-                              ElevatedButton(
-                                key: const Key('owner_payout_shortcut'),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: VistaColors.surface,
-                                  foregroundColor: VistaColors.inkPrimary,
-                                  minimumSize: const Size(124, 48),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 18,
-                                  ),
-                                ),
-                                onPressed: _openFinance,
-                                child: const Text('PENCAIRAN'),
-                              ),
-                              OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: VistaColors.inkOnDark,
-                                  side: const BorderSide(
-                                    color: Color(0x55FFFFFF),
-                                  ),
-                                  minimumSize: const Size(116, 48),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                  ),
-                                ),
-                                onPressed: _openTransactions,
-                                child: const Text('TRANSAKSI'),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 20),
-              // 7-day trend bar chart
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: VistaColors.cardFill,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: const [
-                        Expanded(
-                          child: Text(
-                            'Tren 7 Hari',
-                            style: VistaTextStyles.sectionTitle,
-                          ),
-                        ),
-                        VistaStatusBadge(label: 'Puncak Sab 9,4jt'),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      height: 108,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          for (final bar in chartData)
-                            Expanded(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Container(
-                                    width: 18,
-                                    height: 76 * bar.ratio,
-                                    decoration: BoxDecoration(
-                                      color: bar.peak
-                                          ? VistaColors.accentTeal
-                                          : VistaColors.dark,
-                                      borderRadius: BorderRadius.circular(6),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    bar.day,
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: bar.peak
-                                          ? FontWeight.w800
-                                          : FontWeight.w500,
-                                      color: bar.peak
-                                          ? VistaColors.accentTeal
-                                          : VistaColors.inkSecondary,
-                                    ),
-                                  ),
-                                ],
+                          ElevatedButton(
+                            key: const Key('owner_payout_shortcut'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: VistaColors.surface,
+                              foregroundColor: VistaColors.inkPrimary,
+                              minimumSize: const Size(124, 48),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
                               ),
                             ),
+                            onPressed: _openFinance,
+                            child: const Text('PENCAIRAN'),
+                          ),
                         ],
                       ),
                     ),
@@ -430,6 +351,71 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                 ),
               ),
               const SizedBox(height: 22),
+              // Open 7-day trend bar chart directly on white canvas (matches Figcraft 30)
+              const Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Tren 7 Hari',
+                      style: VistaTextStyles.sectionTitle,
+                    ),
+                  ),
+                  Text(
+                    'Puncak Sab 9,4jt',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: VistaColors.accentTeal,
+                      fontFeatures: VistaTextStyles.tabular,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                height: 122,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (final bar in chartData)
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Container(
+                              width: 24,
+                              height: bar.height,
+                              decoration: BoxDecoration(
+                                color: bar.peak
+                                    ? VistaColors.accentTeal
+                                    : (bar.active
+                                        ? VistaColors.dark
+                                        : VistaColors.subtle),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              bar.day,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: bar.active
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: bar.active
+                                    ? VistaColors.inkPrimary
+                                    : VistaColors.inkMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Divider(height: 1, color: VistaColors.borderHairline),
+              const SizedBox(height: 18),
               Row(
                 children: [
                   Expanded(
@@ -441,36 +427,28 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                       ),
                     ),
                   ),
-                  VistaStatusBadge(
-                    label: '${queue.length} Perlu Aksi',
+                  const VistaStatusBadge(
+                    label: 'Kembali Hari Ini',
                     backgroundColor: VistaColors.warningBg,
                     textColor: VistaColors.warningInk,
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               for (var i = 0; i < queue.length; i++) ...[
                 if (i > 0)
-                  const Divider(height: 24, color: VistaColors.borderHairline),
+                  const Divider(height: 26, color: VistaColors.borderHairline),
                 _OwnerQueueCard(
                   order: queue[i],
+                  isSecondaryTeal: i == 1,
                   onPrimary: () {
                     final o = queue[i];
-                    if (o.status == 'waiting') {
-                      _openCounterQr(
-                        initialTab: 0,
-                        orderCode: o.code,
-                        orderId: o.id,
-                        renterName: o.renterName,
-                      );
-                    } else {
-                      _openCounterQr(
-                        initialTab: 1,
-                        orderCode: o.code,
-                        orderId: o.id,
-                        renterName: o.renterName,
-                      );
-                    }
+                    _openCounterQr(
+                      initialTab: o.status == 'waiting' ? 0 : 1,
+                      orderCode: o.code,
+                      orderId: o.id,
+                      renterName: o.renterName,
+                    );
                   },
                   onReject: () {
                     _state.updateOrderStatus(
@@ -489,7 +467,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     );
   }
 
-  // 31 / Kelola Alat.
+  // 31 / Kelola Alat. (1:1 Figcraft Minimalism)
   Widget _buildEquipmentTab() {
     final filtered = _state.studioEquipment.where((unit) {
       if (_equipmentTab == 1) return unit.availableUnits > 0;
@@ -529,7 +507,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               ),
               const SizedBox(height: 8),
               VistaUnderlineTabBar(
-                tabs: const ['Semua', 'Tersedia', 'Disewa'],
+                tabs: const ['Semua (42)', 'Tersedia (36)', 'Disewa (6)'],
                 selectedIndex: _equipmentTab,
                 onSelected: (i) => setState(() => _equipmentTab = i),
               ),
@@ -550,21 +528,32 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     );
   }
 
-  // 33 / Pesanan.
+  // 33 / Pesanan. (1:1 Figcraft Minimalism)
   Widget _buildOrdersTab() {
     final targetStatus = switch (_ordersTab) {
       0 => 'waiting',
       1 => 'active',
       _ => 'return',
     };
-    final visible = _state.ownerOrders
-        .where((o) => o.status == targetStatus)
-        .toList();
+    final visible =
+        _state.ownerOrders.where((o) => o.status == targetStatus).toList();
 
-    const conditions = <String>[
-      'Tersedia · Mulus',
-      'Lecet Ringan',
-      'Tidak Tersedia',
+    const conditions = <({String label, Color bg, Color fg})>[
+      (
+        label: 'Tersedia · Mulus',
+        bg: VistaColors.accentTeal,
+        fg: VistaColors.inkOnDark,
+      ),
+      (
+        label: 'Lecet Ringan',
+        bg: VistaColors.warningBg,
+        fg: VistaColors.warningInk,
+      ),
+      (
+        label: 'Tidak Tersedia',
+        bg: VistaColors.dangerBg,
+        fg: VistaColors.dangerInk,
+      ),
     ];
 
     return SingleChildScrollView(
@@ -602,14 +591,14 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               ),
               const SizedBox(height: 8),
               VistaUnderlineTabBar(
-                tabs: const ['Menunggu', 'Aktif', 'Kembali'],
+                tabs: const ['Menunggu (3)', 'Aktif (8)', 'Kembali (2)'],
                 selectedIndex: _ordersTab,
                 onSelected: (i) => setState(() => _ordersTab = i),
               ),
               const SizedBox(height: 16),
               if (visible.isEmpty)
                 const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 36),
+                  padding: EdgeInsets.symmetric(vertical: 24),
                   child: Center(
                     child: Text(
                       'Tidak ada pesanan di tab ini.',
@@ -620,109 +609,121 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               else
                 for (var i = 0; i < visible.length; i++) ...[
                   if (i > 0)
-                    const Divider(height: 28, color: VistaColors.borderHairline),
+                    const Divider(height: 24, color: VistaColors.borderHairline),
                   _buildOrderDetailBlock(visible[i]),
                 ],
-              if (_ordersTab == 2) ...[
-                const SizedBox(height: 20),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: VistaColors.cardFill,
-                    borderRadius: BorderRadius.circular(14),
+              const SizedBox(height: 20),
+              const Divider(height: 1, color: VistaColors.borderHairline),
+              const SizedBox(height: 20),
+              // Section 2: Return Inspection & Condition Report (directly on white canvas!)
+              Semantics(
+                header: true,
+                child: const Text(
+                  'Inspeksi Kembali & Kerusakan',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
+                    color: VistaColors.inkPrimary,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Inspeksi Kembali & Kerusakan',
-                        style: VistaTextStyles.sectionTitle,
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: List.generate(conditions.length, (idx) {
-                          final active = idx == _conditionIndex;
-                          return Semantics(
-                            button: true,
-                            selected: active,
-                            label: conditions[idx],
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(10),
-                              onTap: () =>
-                                  setState(() => _conditionIndex = idx),
-                              child: ConstrainedBox(
-                                constraints:
-                                    const BoxConstraints(minHeight: 48),
-                                child: Center(
-                                  widthFactor: 1,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: active
-                                          ? VistaColors.dark
-                                          : VistaColors.surface,
-                                      borderRadius: BorderRadius.circular(999),
-                                      border: Border.all(
-                                        color: active
-                                            ? VistaColors.dark
-                                            : VistaColors.borderHairline,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      conditions[idx],
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        color: active
-                                            ? VistaColors.inkOnDark
-                                            : VistaColors.inkPrimary,
-                                      ),
-                                    ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'FE 24-105mm F4 · #VST-2402 · Deposit Rp 1jt',
+                style: VistaTextStyles.caption,
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: List.generate(conditions.length, (idx) {
+                  final cond = conditions[idx];
+                  final selected = idx == _conditionIndex;
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(right: idx < 2 ? 8 : 0),
+                      child: Semantics(
+                        button: true,
+                        selected: selected,
+                        label: cond.label,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: () => setState(() => _conditionIndex = idx),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
+                            child: Center(
+                              child: Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 9,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: cond.bg,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: selected
+                                      ? Border.all(
+                                          color: VistaColors.dark,
+                                          width: 1.4,
+                                        )
+                                      : null,
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  cond.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: cond.fg,
                                   ),
                                 ),
                               ),
                             ),
-                          );
-                        }),
-                      ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        controller: _inspectionNoteCtrl,
-                        decoration: const InputDecoration(
-                          hintText:
-                              'Catatan kondisi fisik (opsional jika mulus)...',
-                          fillColor: VistaColors.surface,
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 14),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            if (visible.isNotEmpty) {
-                              _state.updateOrderStatus(
-                                visible.first.id,
-                                'completed',
-                                'Selesai · Deposit Kembali',
-                              );
-                            }
-                            _showToast(
-                              'Inspeksi (${conditions[_conditionIndex]}) dikonfirmasi & deposit dilepas.',
-                            );
-                          },
-                          child: const Text('KONFIRMASI & LEPAS DEPOSIT'),
-                        ),
-                      ),
-                    ],
+                    ),
+                  );
+                }),
+              ),
+              const SizedBox(height: 14),
+              TextField(
+                controller: _inspectionNoteCtrl,
+                maxLines: 3,
+                minLines: 3,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  color: VistaColors.inkSecondary,
+                  height: 1.45,
+                ),
+                decoration: const InputDecoration(
+                  hintText: 'Catatan kondisi fisik (opsional jika mulus)...',
+                  fillColor: VistaColors.subtle,
+                ),
+              ),
+              const SizedBox(height: 16),
+              VistaPressable(
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      _state.updateOrderStatus(
+                        'ord-2402',
+                        'completed',
+                        'Selesai · Deposit Kembali',
+                      );
+                      _openCounterQr(
+                        initialTab: 1,
+                        orderCode: '#VST-2402',
+                        orderId: 'ord-2402',
+                        renterName: 'Dimas A.',
+                      );
+                    },
+                    child: const Text('KONFIRMASI & LEPAS DEPOSIT'),
                   ),
                 ),
-              ],
+              ),
             ],
           ),
         ),
@@ -738,19 +739,15 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
           children: [
             Expanded(
               child: Text(
-                '${order.code} · ${order.itemName}',
+                '${order.itemName} · ${order.code}',
                 style: VistaTextStyles.cardTitle,
               ),
             ),
             const SizedBox(width: 8),
-            VistaStatusBadge(
-              label: order.badgeLabel,
-              backgroundColor: order.status == 'return'
-                  ? VistaColors.warningBg
-                  : VistaColors.accentTealTint,
-              textColor: order.status == 'return'
-                  ? VistaColors.warningInk
-                  : VistaColors.accentTealDeep,
+            const VistaStatusBadge(
+              label: 'Kembali Hari Ini',
+              backgroundColor: VistaColors.warningBg,
+              textColor: VistaColors.warningInk,
             ),
           ],
         ),
@@ -764,7 +761,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
           Row(
             children: [
               Expanded(
-                flex: 3,
+                flex: 12,
                 child: ElevatedButton(
                   onPressed: () {
                     _state.updateOrderStatus(
@@ -779,8 +776,17 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                flex: 2,
-                child: OutlinedButton(
+                flex: 6,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: VistaColors.dangerBg,
+                    foregroundColor: VistaColors.dangerInk,
+                    textStyle: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.2,
+                    ),
+                  ),
                   onPressed: () {
                     _state.updateOrderStatus(order.id, 'rejected', 'Ditolak');
                     _showToast('Pesanan ${order.code} ditolak.');
@@ -839,7 +845,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
     );
   }
 
-  // 34 / Profil Studio.
+  // 34 / Profil Studio. (1:1 Figcraft Minimalism)
   Widget _buildStudioProfileTab() {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
@@ -849,8 +855,8 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: const [
+              const Row(
+                children: [
                   Expanded(
                     child: Text(
                       'Profil Studio.',
@@ -858,16 +864,11 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                     ),
                   ),
                   VistaStatusBadge(
-                    label: 'Terverifikasi',
+                    label: 'Studio Terverifikasi',
                     backgroundColor: VistaColors.accentTeal,
                     textColor: VistaColors.inkOnDark,
                   ),
                 ],
-              ),
-              const SizedBox(height: 4),
-              Text(
-                '${widget.ownerName} · ${widget.ownerEmail}',
-                style: VistaTextStyles.caption,
               ),
               const SizedBox(height: 18),
               const Text('Nama Studio', style: VistaTextStyles.label),
@@ -882,10 +883,23 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
               const SizedBox(height: 6),
               TextField(controller: _studioHoursCtrl),
               const SizedBox(height: 12),
-              const Text('WhatsApp Counter', style: VistaTextStyles.label),
+              const Text('Nomor WhatsApp', style: VistaTextStyles.label),
               const SizedBox(height: 6),
               TextField(controller: _studioWaCtrl),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
+              const Divider(height: 1, color: VistaColors.borderHairline),
+              _StudioNavRow(
+                title: 'Kelola Pencairan, Staf & Kebijakan',
+                isTealAccent: true,
+                onTap: _openFinance,
+              ),
+              const Divider(height: 1, color: VistaColors.borderHairline),
+              _StudioNavRow(
+                title: 'Riwayat Transaksi & Laporan',
+                onTap: _openTransactions,
+              ),
+              const Divider(height: 1, color: VistaColors.borderHairline),
+              const SizedBox(height: 22),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -901,24 +915,7 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
                   child: const Text('SIMPAN PROFIL STUDIO'),
                 ),
               ),
-              const SizedBox(height: 22),
-              const Divider(height: 1, color: VistaColors.borderHairline),
-              _StudioNavRow(
-                title: 'Keuangan, Pencairan & Staf Counter',
-                onTap: _openFinance,
-              ),
-              const Divider(height: 1, color: VistaColors.borderHairline),
-              _StudioNavRow(
-                title: 'Riwayat Transaksi & Komisi',
-                onTap: _openTransactions,
-              ),
-              const Divider(height: 1, color: VistaColors.borderHairline),
-              _StudioNavRow(
-                title: 'Buka Counter Staf QR',
-                onTap: () => _openCounterQr(),
-              ),
-              const Divider(height: 1, color: VistaColors.borderHairline),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               TextButton(
                 key: const Key('owner_logout_button'),
                 onPressed: () {
@@ -953,11 +950,13 @@ class _OwnerShellPageState extends State<OwnerShellPage> {
 class _OwnerQueueCard extends StatelessWidget {
   const _OwnerQueueCard({
     required this.order,
+    required this.isSecondaryTeal,
     required this.onPrimary,
     required this.onReject,
   });
 
   final OwnerIncomingOrder order;
+  final bool isSecondaryTeal;
   final VoidCallback onPrimary;
   final VoidCallback onReject;
 
@@ -967,27 +966,11 @@ class _OwnerQueueCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                '${order.code} · ${order.itemName}',
-                style: VistaTextStyles.cardTitle,
-              ),
-            ),
-            const SizedBox(width: 8),
-            VistaStatusBadge(
-              label: order.badgeLabel,
-              backgroundColor: order.status == 'return'
-                  ? VistaColors.warningBg
-                  : VistaColors.accentTealTint,
-              textColor: order.status == 'return'
-                  ? VistaColors.warningInk
-                  : VistaColors.accentTealDeep,
-            ),
-          ],
+        Text(
+          '${order.code} · ${order.itemName}',
+          style: VistaTextStyles.cardTitle,
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 3),
         Text(
           '${order.renterName} · ${order.paymentSummary}',
           style: VistaTextStyles.caption,
@@ -996,8 +979,14 @@ class _OwnerQueueCard extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              flex: 3,
+              flex: 12,
               child: ElevatedButton(
+                style: isSecondaryTeal
+                    ? ElevatedButton.styleFrom(
+                        backgroundColor: VistaColors.accentTeal,
+                        foregroundColor: VistaColors.inkOnDark,
+                      )
+                    : null,
                 onPressed: onPrimary,
                 child: Text(isWaiting ? 'SERAH TERIMA' : 'INSPEKSI QR'),
               ),
@@ -1005,8 +994,17 @@ class _OwnerQueueCard extends StatelessWidget {
             if (isWaiting) ...[
               const SizedBox(width: 10),
               Expanded(
-                flex: 2,
-                child: OutlinedButton(
+                flex: 6,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: VistaColors.dangerBg,
+                    foregroundColor: VistaColors.dangerInk,
+                    textStyle: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.2,
+                    ),
+                  ),
                   onPressed: onReject,
                   child: const Text('Tolak'),
                 ),
@@ -1030,9 +1028,17 @@ class _EquipmentListCard extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onPrintQr;
 
+  String _shortRate(int amount) {
+    return 'Rp ${(amount / 1000).round()}rb';
+  }
+
   @override
   Widget build(BuildContext context) {
     final available = unit.availableUnits > 0;
+    final metaLine = available
+        ? '${unit.serialPrefix} · ${unit.availableUnits}/${unit.totalUnits} unit tersedia · ${_shortRate(unit.rate24h)}'
+        : '${unit.serialPrefix} · Semua unit sedang disewa';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1040,57 +1046,44 @@ class _EquipmentListCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 60,
-              height: 60,
+              width: 68,
+              height: 68,
               decoration: BoxDecoration(
-                color: VistaColors.cardFill,
-                borderRadius: BorderRadius.circular(12),
+                color: VistaColors.subtle,
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Center(child: GearArtwork(type: unit.artwork, size: 50)),
+              child: Center(child: GearArtwork(type: unit.artwork, size: 56)),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          unit.name,
-                          style: VistaTextStyles.cardTitle,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      VistaStatusBadge(
-                        label: available
-                            ? '${unit.availableUnits}/${unit.totalUnits} Tersedia'
-                            : 'Disewa Penuh',
-                        backgroundColor: available
-                            ? VistaColors.accentTealTint
-                            : VistaColors.warningBg,
-                        textColor: available
-                            ? VistaColors.accentTealDeep
-                            : VistaColors.warningInk,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
                   Text(
-                    '${unit.serialPrefix} · ${unit.mountAndCategory}',
+                    unit.name,
+                    style: VistaTextStyles.cardTitle,
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    metaLine,
                     style: VistaTextStyles.caption,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${VistaAppState.formatRupiah(unit.rate24h)} / 24 jam',
-                    style: VistaTextStyles.price.copyWith(fontSize: 13.5),
+                  const SizedBox(height: 8),
+                  VistaStatusBadge(
+                    label: available ? 'Tersedia' : 'Tidak Tersedia',
+                    backgroundColor: available
+                        ? VistaColors.accentTealTint
+                        : VistaColors.dangerBg,
+                    textColor: available
+                        ? VistaColors.accentTealDeep
+                        : VistaColors.dangerInk,
                   ),
                 ],
               ),
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         Row(
           children: [
             Expanded(
@@ -1099,11 +1092,21 @@ class _EquipmentListCard extends StatelessWidget {
                 child: const Text('Ubah Detail'),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 12),
             Expanded(
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: VistaColors.subtle,
+                  foregroundColor: VistaColors.inkPrimary,
+                  elevation: 0,
+                  textStyle: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.1,
+                  ),
+                ),
                 onPressed: onPrintQr,
-                child: const Text('CETAK LABEL QR'),
+                child: const Text('Cetak Label QR'),
               ),
             ),
           ],
@@ -1114,10 +1117,15 @@ class _EquipmentListCard extends StatelessWidget {
 }
 
 class _StudioNavRow extends StatelessWidget {
-  const _StudioNavRow({required this.title, required this.onTap});
+  const _StudioNavRow({
+    required this.title,
+    required this.onTap,
+    this.isTealAccent = false,
+  });
 
   final String title;
   final VoidCallback onTap;
+  final bool isTealAccent;
 
   @override
   Widget build(BuildContext context) {
@@ -1132,17 +1140,21 @@ class _StudioNavRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: VistaColors.inkPrimary,
+                    fontWeight: isTealAccent ? FontWeight.w700 : FontWeight.w500,
+                    color: isTealAccent
+                        ? VistaColors.accentTeal
+                        : VistaColors.inkPrimary,
                   ),
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
                 size: 20,
-                color: VistaColors.inkSecondary,
+                color: isTealAccent
+                    ? VistaColors.accentTeal
+                    : VistaColors.inkSecondary,
               ),
             ],
           ),
